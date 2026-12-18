@@ -13,14 +13,6 @@ const IconWhatsApp = ({ size = 18 }: { size?: number }) => (
     />
   </svg>
 );
-import { supabase } from "@/lib/supabase";
-
-// inside component
-async function testSupabase() {
-  const { data, error } = await supabase.from("invoices").select("*").limit(1);
-  console.log("data:", data, "error:", error);
-}
-
 const IconMessenger = ({ size = 18 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
     <path
@@ -463,9 +455,7 @@ export default function Page() {
           </nav>
         </div>
       </header>
-<button onClick={testSupabase} style={styles.secondaryBtn}>
-  Test DB
-</button>
+
 
       {/* Hero */}
       <section style={styles.section}>
