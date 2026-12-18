@@ -322,7 +322,7 @@ const schemaOrg = {
   logo: "https://dookan.ca/logo.png",
   image: "https://dookan.ca/logo.png",
   description:
-    "DOOKAN INC is a Canada-based food import company supplying fresh vegetables, fruits, fish & seafood, spices, and processed foods to grocery stores, restaurants, and wholesalers.",
+    "Dookan Inc is a Toronto-based import and export company focused on food trade, wholesale supply and international supplier and buyer connections.",
   address: {
     "@type": "PostalAddress",
     addressCountry: "CA",
@@ -428,6 +428,8 @@ export default function Page() {
 
           {/* ✅ Header Nav with Icons + Hover */}
           <nav style={styles.nav}>
+<a href="/export-to-canada/" className="navLink" style={styles.navLink}>Import to Canada</a>
+<a href="/canadian-exporters/" className="navLink" style={styles.navLink}>Export from Canada</a>
             <a href="#services" className="navLink" style={styles.navLink}>
               <span style={styles.navIcon}>🛠️</span>
               Services
@@ -462,14 +464,14 @@ export default function Page() {
         <div style={styles.heroCard}>
           <div style={{ display: "grid", gap: 10 }}>
             <h1 style={styles.h1}>
-              Import partner for{" "}
+              Your Canadian partner for{" "}
               <span style={{ color: "#10b981" }}>
-                Fresh Produce, Spices & Frozen Fish
+                Import, Export & Global Trade
               </span>
             </h1>
 
             <p style={styles.p}>
-  DOOKAN INC is a Canada-based import and trade company built on trust, compliance, and long-term supply partnerships. 
+  DOOKAN INC is a Toronto-based import and export company connecting Canadian businesses and international suppliers. Our food trade focus includes fresh produce, spices and frozen seafood. 
 </p>
 
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 6 }}>
@@ -559,6 +561,8 @@ export default function Page() {
         <div style={styles.grid}>
           {[
             ["Import to Canada", "Coordination for sourcing, documentation readiness, and delivery support."],
+            ["Export from Canada", "Discuss international market opportunities for Canadian producers and manufacturers."],
+            ["Trade Facilitation", "Explore supplier connections, market entry and shipment planning."],
             ["Sourcing & Procurement", "Supplier screening, consistency focus, and category planning."],
             ["Fresh + Frozen Supply", "Handling guidance for produce and frozen seafood categories."],
             ["B2B Distribution Support", "Support for grocery stores, restaurants, and wholesalers."],
@@ -575,6 +579,7 @@ export default function Page() {
         </div>
       </section>
 
+      <section style={styles.section}><h2 style={styles.h2}>International trade opportunities</h2><div style={styles.grid}><div style={styles.card}><h3>International suppliers</h3><p>Explore Canadian market entry for your products.</p><a href="/export-to-canada/" style={styles.primaryBtn}>Export to Canada</a></div><div style={styles.card}><h3>Canadian exporters</h3><p>Discuss opportunities to reach international buyers.</p><a href="/canadian-exporters/" style={styles.primaryBtn}>Export from Canada</a></div></div></section>
       {/* Products */}
       <section id="products" style={styles.section}>
         <h2 style={styles.h2}>Products</h2>
@@ -778,7 +783,7 @@ export default function Page() {
 
             <div style={{ marginTop: 14, color: "#6b7280", fontSize: 13, lineHeight: 1.6 }}>
               <b>Buyers:</b> Grocery • Restaurant • Wholesale<br />
-              <b>Activity:</b> Importing Food (CFIA/SFCR aligned)
+              <b>Activity:</b> Import, export and trade inquiries
             </div>
           </div>
         </div>
