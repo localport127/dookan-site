@@ -3,7 +3,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "DOOKAN INC | Canadian Import & Export | International Trade",
   description:
-    "Toronto-based Dookan Inc connects food buyers and suppliers and welcomes inquiries about importing into Canada, exporting from Canada and wholesale food distribution.",
+    "Dookan Inc connects food buyers and suppliers in Toronto and worldwide for food imports into Canada, Canadian exports and wholesale distribution.",
 
   metadataBase: new URL("https://dookan.ca"),
 
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "DOOKAN INC | Canadian Import & Export",
     description:
-      "Supplying fresh produce, fish & seafood, spices, and processed foods to grocery stores, restaurants, and wholesalers across Canada.",
+      "Dookan Inc connects food buyers and suppliers in Toronto and worldwide for food imports into Canada, Canadian exports and wholesale distribution.",
     url: "https://dookan.ca",
     siteName: "DOOKAN INC",
     images: [
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "DOOKAN INC | Canadian Import & Export",
     description:
-      "Canada-based food importer supplying fresh vegetables, fish & seafood, spices, and processed foods for grocery, restaurant, and wholesale buyers.",
+      "Dookan Inc connects food buyers and suppliers in Toronto and worldwide for food imports into Canada, Canadian exports and wholesale distribution.",
     images: ["/logo.png"],
   },
 
