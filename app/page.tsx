@@ -696,70 +696,32 @@ export default function Page() {
 
         <div style={styles.contactGrid}>
           <div style={styles.card}>
-            <div style={{ display: "grid", gap: 10 }}>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-                <input placeholder="Full Name" style={styles.input} />
-                <input placeholder="Company Name" style={styles.input} />
+            <form style={{display:"grid",gap:10}} onSubmit={(e) => {
+              e.preventDefault();
+              const data = new FormData(e.currentTarget);
+              const message = "DOOKAN INC - Business inquiry\n" + Array.from(data.entries()).map(([key,value]) => key + ": " + String(value)).join("\n");
+              const channel = (e.nativeEvent as SubmitEvent).submitter?.getAttribute("value");
+              if(channel === "whatsapp") window.open("https://wa.me/" + CONTACT.whatsappNumberIntl + "?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
+              else window.location.href = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent("Business inquiry - DOOKAN INC") + "&body=" + encodeURIComponent(message);
+            }}>
+              <label>Inquiry type<select name="Inquiry type" required style={styles.input}><option value="">Select inquiry type</option><option>International supplier - export to Canada</option><option>Canadian exporter - export from Canada</option><option>Canadian grocery or restaurant buyer</option><option>Wholesale and distribution</option><option>Other trade inquiry</option></select></label>
+              <label>Full name<input name="Full name" autoComplete="name" required style={styles.input}/></label>
+              <label>Company<input name="Company" autoComplete="organization" required style={styles.input}/></label>
+              <label>Email<input name="Email" type="email" autoComplete="email" required style={styles.input}/></label>
+              <label>Phone / WhatsApp<input name="Phone" type="tel" autoComplete="tel" style={styles.input}/></label>
+              <label>Country and city<input name="Location" required style={styles.input}/></label>
+              <label>Target market or destination<input name="Destination" style={styles.input}/></label>
+              <label>Products<input name="Products" required style={styles.input}/></label>
+              <label>Estimated quantity<input name="Quantity" style={styles.input}/></label>
+              <label>Frequency<select name="Frequency" style={styles.input}><option>Not yet determined</option><option>One-time</option><option>Weekly</option><option>Monthly</option><option>Other</option></select></label>
+              <label>Additional details<textarea name="Notes" rows={4} style={{...styles.input,resize:"vertical"}}/></label>
+              <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
+                <button type="submit" value="whatsapp" style={styles.primaryBtn}>Continue to WhatsApp</button>
+                <button type="submit" value="email" style={styles.secondaryBtn}>Continue to Email</button>
               </div>
-
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-                <input placeholder="Phone" style={styles.input} />
-                <input placeholder="Email" style={styles.input} />
-              </div>
-
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-                <select value={buyer} onChange={(e) => setBuyer(e.target.value as BuyerKey)} style={styles.input}>
-                  <option value="grocery">Grocery Owner</option>
-                  <option value="restaurant">Restaurant Owner</option>
-                  <option value="wholesale">Wholesaler</option>
-                </select>
-                <input placeholder="City (e.g., Toronto)" style={styles.input} />
-              </div>
-
-              <input placeholder="Products needed (e.g., leafy greens, hilsa, spices...)" style={styles.input} />
-
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-                <input placeholder="Estimated Quantity (e.g., 10 cartons / week)" style={styles.input} />
-                <select style={styles.input}>
-                  <option>Frequency</option>
-                  <option>Daily</option>
-                  <option>2-3 times/week</option>
-                  <option>Weekly</option>
-                  <option>Bi-weekly</option>
-                  <option>Monthly</option>
-                </select>
-              </div>
-
-              <textarea
-                placeholder="Notes / pack size / cut preference / delivery days"
-                rows={4}
-                style={{ ...styles.input, resize: "vertical" }}
-              />
-
-              <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                <a href={waLink} target="_blank" rel="noreferrer" style={styles.primaryBtn}>
-                  Send on WhatsApp
-                </a>
-                <a
-                  href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(
-                    "Quote Request - DOOKAN INC"
-                  )}&body=${encodeURIComponent(
-                    `Buyer Type: ${
-                      buyerSegments.find((b) => b.key === buyer)?.label
-                    }\nProducts:\nQuantity:\nCity:\nFrequency:\nNotes:\n`
-                  )}`}
-                  style={styles.secondaryBtn}
-                >
-                  Send by Email
-                </a>
-              </div>
-
-              <div style={{ fontSize: 12, color: "#6b7280", lineHeight: 1.5 }}>
-                Tip: For fastest quote, send product list + quantity + delivery city.
-              </div>
-            </div>
+              <p style={{fontSize:12,color:"#6b7280"}}>Your details will be included in a draft message. Review and send it in WhatsApp or your email app. This form does not send or store inquiries automatically.</p>
+            </form>
           </div>
-
           <div style={styles.card}>
             <div style={{ fontWeight: 950, marginBottom: 10, color: "#065f46" }}>
               Direct Contact
