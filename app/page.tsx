@@ -322,7 +322,7 @@ const schemaOrg = {
   logo: "https://dookan.ca/logo.png",
   image: "https://dookan.ca/logo.png",
   description:
-    "DOOKAN INC is a Canada-based food import company supplying fresh vegetables, fruits, fish & seafood, spices, and processed foods to grocery stores, restaurants, and wholesalers.",
+    "Dookan Inc is a Toronto-based import and export company focused on food trade, wholesale supply and international supplier and buyer connections.",
   address: {
     "@type": "PostalAddress",
     addressCountry: "CA",
@@ -428,6 +428,8 @@ export default function Page() {
 
           {/* ✅ Header Nav with Icons + Hover */}
           <nav style={styles.nav}>
+<a href="/export-to-canada/" className="navLink" style={styles.navLink}>Import to Canada</a>
+<a href="/canadian-exporters/" className="navLink" style={styles.navLink}>Export from Canada</a>
             <a href="#services" className="navLink" style={styles.navLink}>
               <span style={styles.navIcon}>🛠️</span>
               Services
@@ -462,14 +464,14 @@ export default function Page() {
         <div style={styles.heroCard}>
           <div style={{ display: "grid", gap: 10 }}>
             <h1 style={styles.h1}>
-              Import partner for{" "}
+              Your Canadian partner for{" "}
               <span style={{ color: "#10b981" }}>
-                Fresh Produce, Spices & Frozen Fish
+                Import, Export & Global Trade
               </span>
             </h1>
 
             <p style={styles.p}>
-  DOOKAN INC is a Canada-based import and trade company built on trust, compliance, and long-term supply partnerships. 
+  DOOKAN INC is a Toronto-based import and export company connecting Canadian businesses and international suppliers. Our food trade focus includes fresh produce, spices and frozen seafood. 
 </p>
 
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 6 }}>
@@ -559,6 +561,8 @@ export default function Page() {
         <div style={styles.grid}>
           {[
             ["Import to Canada", "Coordination for sourcing, documentation readiness, and delivery support."],
+            ["Export from Canada", "Discuss international market opportunities for Canadian producers and manufacturers."],
+            ["Trade Facilitation", "Explore supplier connections, market entry and shipment planning."],
             ["Sourcing & Procurement", "Supplier screening, consistency focus, and category planning."],
             ["Fresh + Frozen Supply", "Handling guidance for produce and frozen seafood categories."],
             ["B2B Distribution Support", "Support for grocery stores, restaurants, and wholesalers."],
@@ -575,6 +579,7 @@ export default function Page() {
         </div>
       </section>
 
+      <section style={styles.section}><h2 style={styles.h2}>International trade opportunities</h2><div style={styles.grid}><div style={styles.card}><h3>International suppliers</h3><p>Explore Canadian market entry for your products.</p><a href="/export-to-canada/" style={styles.primaryBtn}>Export to Canada</a></div><div style={styles.card}><h3>Canadian exporters</h3><p>Discuss opportunities to reach international buyers.</p><a href="/canadian-exporters/" style={styles.primaryBtn}>Export from Canada</a></div></div></section>
       {/* Products */}
       <section id="products" style={styles.section}>
         <h2 style={styles.h2}>Products</h2>
@@ -691,70 +696,32 @@ export default function Page() {
 
         <div style={styles.contactGrid}>
           <div style={styles.card}>
-            <div style={{ display: "grid", gap: 10 }}>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-                <input placeholder="Full Name" style={styles.input} />
-                <input placeholder="Company Name" style={styles.input} />
+            <form style={{display:"grid",gap:10}} onSubmit={(e) => {
+              e.preventDefault();
+              const data = new FormData(e.currentTarget);
+              const message = "DOOKAN INC - Business inquiry\n" + Array.from(data.entries()).map(([key,value]) => key + ": " + String(value)).join("\n");
+              const channel = (e.nativeEvent as SubmitEvent).submitter?.getAttribute("value");
+              if(channel === "whatsapp") window.open("https://wa.me/" + CONTACT.whatsappNumberIntl + "?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
+              else window.location.href = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent("Business inquiry - DOOKAN INC") + "&body=" + encodeURIComponent(message);
+            }}>
+              <label>Inquiry type<select name="Inquiry type" required style={styles.input}><option value="">Select inquiry type</option><option>International supplier - export to Canada</option><option>Canadian exporter - export from Canada</option><option>Canadian grocery or restaurant buyer</option><option>Wholesale and distribution</option><option>Other trade inquiry</option></select></label>
+              <label>Full name<input name="Full name" autoComplete="name" required style={styles.input}/></label>
+              <label>Company<input name="Company" autoComplete="organization" required style={styles.input}/></label>
+              <label>Email<input name="Email" type="email" autoComplete="email" required style={styles.input}/></label>
+              <label>Phone / WhatsApp<input name="Phone" type="tel" autoComplete="tel" style={styles.input}/></label>
+              <label>Country and city<input name="Location" required style={styles.input}/></label>
+              <label>Target market or destination<input name="Destination" style={styles.input}/></label>
+              <label>Products<input name="Products" required style={styles.input}/></label>
+              <label>Estimated quantity<input name="Quantity" style={styles.input}/></label>
+              <label>Frequency<select name="Frequency" style={styles.input}><option>Not yet determined</option><option>One-time</option><option>Weekly</option><option>Monthly</option><option>Other</option></select></label>
+              <label>Additional details<textarea name="Notes" rows={4} style={{...styles.input,resize:"vertical"}}/></label>
+              <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
+                <button type="submit" value="whatsapp" style={styles.primaryBtn}>Continue to WhatsApp</button>
+                <button type="submit" value="email" style={styles.secondaryBtn}>Continue to Email</button>
               </div>
-
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-                <input placeholder="Phone" style={styles.input} />
-                <input placeholder="Email" style={styles.input} />
-              </div>
-
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-                <select value={buyer} onChange={(e) => setBuyer(e.target.value as BuyerKey)} style={styles.input}>
-                  <option value="grocery">Grocery Owner</option>
-                  <option value="restaurant">Restaurant Owner</option>
-                  <option value="wholesale">Wholesaler</option>
-                </select>
-                <input placeholder="City (e.g., Toronto)" style={styles.input} />
-              </div>
-
-              <input placeholder="Products needed (e.g., leafy greens, hilsa, spices...)" style={styles.input} />
-
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-                <input placeholder="Estimated Quantity (e.g., 10 cartons / week)" style={styles.input} />
-                <select style={styles.input}>
-                  <option>Frequency</option>
-                  <option>Daily</option>
-                  <option>2-3 times/week</option>
-                  <option>Weekly</option>
-                  <option>Bi-weekly</option>
-                  <option>Monthly</option>
-                </select>
-              </div>
-
-              <textarea
-                placeholder="Notes / pack size / cut preference / delivery days"
-                rows={4}
-                style={{ ...styles.input, resize: "vertical" }}
-              />
-
-              <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                <a href={waLink} target="_blank" rel="noreferrer" style={styles.primaryBtn}>
-                  Send on WhatsApp
-                </a>
-                <a
-                  href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(
-                    "Quote Request - DOOKAN INC"
-                  )}&body=${encodeURIComponent(
-                    `Buyer Type: ${
-                      buyerSegments.find((b) => b.key === buyer)?.label
-                    }\nProducts:\nQuantity:\nCity:\nFrequency:\nNotes:\n`
-                  )}`}
-                  style={styles.secondaryBtn}
-                >
-                  Send by Email
-                </a>
-              </div>
-
-              <div style={{ fontSize: 12, color: "#6b7280", lineHeight: 1.5 }}>
-                Tip: For fastest quote, send product list + quantity + delivery city.
-              </div>
-            </div>
+              <p style={{fontSize:12,color:"#6b7280"}}>Your details will be included in a draft message. Review and send it in WhatsApp or your email app. This form does not send or store inquiries automatically.</p>
+            </form>
           </div>
-
           <div style={styles.card}>
             <div style={{ fontWeight: 950, marginBottom: 10, color: "#065f46" }}>
               Direct Contact
@@ -778,7 +745,7 @@ export default function Page() {
 
             <div style={{ marginTop: 14, color: "#6b7280", fontSize: 13, lineHeight: 1.6 }}>
               <b>Buyers:</b> Grocery • Restaurant • Wholesale<br />
-              <b>Activity:</b> Importing Food (CFIA/SFCR aligned)
+              <b>Activity:</b> Import, export and trade inquiries
             </div>
           </div>
         </div>

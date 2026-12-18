@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
 export const metadata: Metadata = {
-  title: "DOOKAN INC | Food Importer in Canada | From Source to Global Markets",
+  title: "DOOKAN INC | Canadian Import & Export | International Trade",
   description:
-    "DOOKAN INC is a Canada-based food import company supplying fresh vegetables, fruits, fish & seafood, spices, and processed foods to grocery stores, restaurants, and wholesalers across Canada.",
+    "Toronto-based Dookan Inc connects food buyers and suppliers and welcomes inquiries about importing into Canada, exporting from Canada and wholesale food distribution.",
 
   metadataBase: new URL("https://dookan.ca"),
 
@@ -20,12 +20,13 @@ export const metadata: Metadata = {
     "Bangladeshi food importer Canada",
     "grocery wholesale supplier Toronto",
     "restaurant food supplier Canada",
-    "CFIA food importer",
-    "SFCR compliant food importer",
+    "export to Canada",
+    "export from Canada",
+    "Canadian import export company",
   ],
 
   openGraph: {
-    title: "DOOKAN INC | Food Importer in Canada",
+    title: "DOOKAN INC | Canadian Import & Export",
     description:
       "Supplying fresh produce, fish & seafood, spices, and processed foods to grocery stores, restaurants, and wholesalers across Canada.",
     url: "https://dookan.ca",
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "DOOKAN INC | Food Importer in Canada",
+    title: "DOOKAN INC | Canadian Import & Export",
     description:
       "Canada-based food importer supplying fresh vegetables, fish & seafood, spices, and processed foods for grocery, restaurant, and wholesale buyers.",
     images: ["/logo.png"],
@@ -72,6 +73,7 @@ export default function RootLayout({
     <html lang="en">
       <body style={{margin:0,fontFamily:"Arial, sans-serif"}}>
         {children}
+        <footer style={{padding:24,textAlign:"center"}}><nav aria-label="Trade services"><a href="/food-import-canada/">Food imports</a> | <a href="/export-to-canada/">Export to Canada</a> | <a href="/canadian-exporters/">Export from Canada</a></nav></footer>
       </body>
     </html>
   );
