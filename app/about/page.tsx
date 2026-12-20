@@ -82,6 +82,7 @@ export default function AboutPage() {
           </a>
 
           <nav style={styles.nav}>
+            <a lang="fr-CA" hrefLang="fr-CA" href="/fr/about/" style={{color:"#065f46",fontWeight:800}}>Français</a>
             <a href="/#services" style={styles.navLink}>
               <span style={styles.navIcon}>🛠️</span>Services
             </a>

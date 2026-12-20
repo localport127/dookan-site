@@ -428,6 +428,7 @@ export default function Page() {
 
           {/* ✅ Header Nav with Icons + Hover */}
           <nav style={styles.nav}>
+            <a lang="fr-CA" hrefLang="fr-CA" href="/fr/" style={{color:"#065f46",fontWeight:800}}>Français</a>
 <a href="/export-to-canada/" className="navLink" style={styles.navLink}>Import to Canada</a>
 <a href="/canadian-exporters/" className="navLink" style={styles.navLink}>Export from Canada</a>
             <a href="#services" className="navLink" style={styles.navLink}>

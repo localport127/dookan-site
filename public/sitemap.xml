@@ -1,2 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://dookan.ca/</loc></url><url><loc>https://dookan.ca/export-to-canada/</loc></url><url><loc>https://dookan.ca/canadian-exporters/</loc></url><url><loc>https://dookan.ca/food-import-canada/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://dookan.ca/</loc></url>
+<url><loc>https://dookan.ca/fr/</loc></url>
+<url><loc>https://dookan.ca/about/</loc></url>
+<url><loc>https://dookan.ca/fr/about/</loc></url>
+<url><loc>https://dookan.ca/export-to-canada/</loc></url>
+<url><loc>https://dookan.ca/fr/export-to-canada/</loc></url>
+<url><loc>https://dookan.ca/canadian-exporters/</loc></url>
+<url><loc>https://dookan.ca/fr/canadian-exporters/</loc></url>
+<url><loc>https://dookan.ca/food-import-canada/</loc></url>
+<url><loc>https://dookan.ca/fr/food-import-canada/</loc></url>
+</urlset>
