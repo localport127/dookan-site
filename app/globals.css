@@ -86,3 +86,27 @@ a[aria-label="WhatsApp"]:hover {
   main section {padding-left:14px !important;padding-right:14px !important;}
   header:has(.dookan-header) {position:relative !important;}
 }
+
+.dookan-language-bar {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:6px 14px;
+  padding:6px 8px;
+  background:#064e3b;
+  color:white;
+  font-size:14px;
+  font-weight:600;
+}
+.dookan-language-bar .dookan-language {border:0;padding:2px;}
+.dookan-language-bar .dookan-language a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:8px 16px !important;
+  font-size:16px !important;
+}
+.dookan-language-bar a:hover {text-decoration:underline;}
+.dookan-language-bar a:focus-visible {outline:3px solid #ffbf47;outline-offset:0;}
+@media(max-width:340px){.dookan-language-bar > span:first-child {display:none;}}

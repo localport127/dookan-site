@@ -407,6 +407,10 @@ export default function Page({locale}: {locale: Locale}) {
       />
 
       {/* Header */}
+      <div className="dookan-language-bar">
+        <span>{locale === "fr" ? "Langue" : "Language"}</span>
+        <LanguageSwitch locale={locale} page="home"/>
+      </div>
       <header style={styles.headerWrap}>
         <div style={styles.header} className="dookan-header">
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
@@ -431,7 +435,6 @@ export default function Page({locale}: {locale: Locale}) {
 
           {/* ✅ Header Nav with Icons + Hover */}
           <nav style={styles.nav} aria-label={locale === "fr" ? "Navigation principale" : "Main navigation"}>
-<LanguageSwitch locale={locale} page="home"/>
 <a href={localPath(locale, "/export-to-canada/")} className="navLink" style={styles.navLink}>{t("Import to Canada")}</a>
 <a href={localPath(locale, "/canadian-exporters/")} className="navLink" style={styles.navLink}>{t("Export from Canada")}</a>
             <a href="#services" className="navLink" style={styles.navLink}>
