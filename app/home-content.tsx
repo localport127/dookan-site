@@ -1,4 +1,6 @@
 "use client";
+import { type Locale, translate, localPath } from "./locale";
+import LanguageSwitch from "./language-switch";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 const IconWhatsApp = ({ size = 18 }: { size?: number }) => (
@@ -346,15 +348,16 @@ const schemaOrg = {
 // --- Hero background pattern ---
 const HERO_BG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='260' viewBox='0 0 900 260'%3E%3Cdefs%3E%3CradialGradient id='g' cx='20%25' cy='20%25' r='80%25'%3E%3Cstop offset='0%25' stop-color='%2310b981' stop-opacity='0.18'/%3E%3Cstop offset='55%25' stop-color='%2310b981' stop-opacity='0.08'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='900' height='260' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%2310b981' stroke-opacity='0.12'%3E%3Cpath d='M0 210 C 120 160, 220 260, 360 210 S 600 160, 740 210 S 840 260, 900 210'/%3E%3Cpath d='M0 170 C 140 120, 250 220, 390 170 S 630 120, 770 170 S 860 220, 900 170'/%3E%3C/g%3E%3C/svg%3E")`;
 
-export default function Page() {
+export default function Page({locale}: {locale: Locale}) {
+  const t = (value: string) => translate(locale, value);
   const [buyer, setBuyer] = useState<BuyerKey>("grocery");
   const [chatOpen, setChatOpen] = useState(false);
   const chatRef = useRef<HTMLDivElement | null>(null);
 
   const waText = useMemo(() => {
     const label = buyerSegments.find((b) => b.key === buyer)?.label ?? "Buyer";
-    return `Hi DOOKAN INC, I am a ${label}. I want to request a quote.`;
-  }, [buyer]);
+    return locale === "fr" ? `Bonjour DOOKAN INC, je souhaite obtenir une soumission (profil : ${translate(locale, label)}).` : `Hi DOOKAN INC, I am a ${label}. I want to request a quote.`;
+  }, [buyer, locale]);
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
@@ -400,17 +403,17 @@ export default function Page() {
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaOrg) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({...schemaOrg, description: t(schemaOrg.description)}) }}
       />
 
       {/* Header */}
       <header style={styles.headerWrap}>
-        <div style={styles.header}>
+        <div style={styles.header} className="dookan-header">
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             <div style={styles.logoBox}>
               <img
                 src="/logo.png"
-                alt="DOOKAN INC - Food Importer in Canada"
+                alt={t("DOOKAN INC - Food Importer in Canada")}
                 style={{
                   width: 44,
                   height: 44,
@@ -422,38 +425,29 @@ export default function Page() {
 
             <div style={{ display: "flex", flexDirection: "column", lineHeight: 1 }}>
               <div style={styles.brandName}>DOOKAN INC</div>
-              <div style={styles.brandTagline}>From Source to Global Markets</div>
+              <div style={styles.brandTagline}>{t("From Source to Global Markets")}</div>
             </div>
           </div>
 
           {/* ✅ Header Nav with Icons + Hover */}
-          <nav style={styles.nav}>
-            <a lang="fr-CA" hrefLang="fr-CA" href="/fr/" style={{color:"#065f46",fontWeight:800}}>Français</a>
-<a href="/export-to-canada/" className="navLink" style={styles.navLink}>Import to Canada</a>
-<a href="/canadian-exporters/" className="navLink" style={styles.navLink}>Export from Canada</a>
+          <nav style={styles.nav} aria-label={locale === "fr" ? "Navigation principale" : "Main navigation"}>
+<LanguageSwitch locale={locale} page="home"/>
+<a href={localPath(locale, "/export-to-canada/")} className="navLink" style={styles.navLink}>{t("Import to Canada")}</a>
+<a href={localPath(locale, "/canadian-exporters/")} className="navLink" style={styles.navLink}>{t("Export from Canada")}</a>
             <a href="#services" className="navLink" style={styles.navLink}>
-              <span style={styles.navIcon}>🛠️</span>
-              Services
-            </a>
+              <span style={styles.navIcon}>🛠️</span>{t("Services")}</a>
 
             <a href="#products" className="navLink" style={styles.navLink}>
-              <span style={styles.navIcon}>📦</span>
-              Products
-            </a>
+              <span style={styles.navIcon}>📦</span>{t("Products")}</a>
 
             <a href="#compliance" className="navLink" style={styles.navLink}>
-              <span style={styles.navIcon}>🛡️</span>
-              Compliance
-            </a>
+              <span style={styles.navIcon}>🛡️</span>{t("Compliance")}</a>
 
             <a href="#contact" className="navLink" style={styles.navLink}>
-              <span style={styles.navIcon}>📞</span>
-              Contact
-            </a>
+              <span style={styles.navIcon}>📞</span>{t("Contact")}</a>
 {/* ✅ About */}
-  <a href="/about" className="navLink" style={styles.navLink}>
-    <span style={styles.navIcon}>ℹ️</span> About
-  </a>
+  <a href={localPath(locale, "/about")} className="navLink" style={styles.navLink}>
+    <span style={styles.navIcon}>ℹ️</span>{" " + t("About")}</a>
             
           </nav>
         </div>
@@ -464,30 +458,25 @@ export default function Page() {
       <section style={styles.section}>
         <div style={styles.heroCard}>
           <div style={{ display: "grid", gap: 10 }}>
-            <h1 style={styles.h1}>
-              Your Canadian partner for{" "}
-              <span style={{ color: "#10b981" }}>
-                Import, Export & Global Trade
-              </span>
+            <h1 style={styles.h1}>{t("Your Canadian partner for")}{" "}
+              <span style={{ color: "#10b981" }}>{t("Import, Export & Global Trade")}</span>
             </h1>
 
-            <p style={styles.p}>
-  DOOKAN INC is a Toronto-based import and export company connecting Canadian businesses and international suppliers. Our food trade focus includes fresh produce, spices and frozen seafood. 
-</p>
+            <p style={styles.p}>{t("DOOKAN INC is a Toronto-based import and export company connecting Canadian businesses and international suppliers. Our food trade focus includes fresh produce, spices and frozen seafood.")}</p>
 
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 6 }}>
-  <a href="#contact" style={styles.primaryBtn}>Request a Quote</a>
-  <a href="#products" style={styles.secondaryBtn}>View Products</a>
-  <a href="/about" style={styles.secondaryBtn}>About Us</a>
+  <a href="#contact" style={styles.primaryBtn}>{t("Request a Quote")}</a>
+  <a href="#products" style={styles.secondaryBtn}>{t("View Products")}</a>
+  <a href={localPath(locale, "/about")} style={styles.secondaryBtn}>{t("About Us")}</a>
 </div>
 
             {/* Metrics */}
             <div style={styles.metricsGrid}>
               {[
-                ["Buyer-first", "Grocery • Restaurant • Wholesale"],
-                ["Compliance-first", "CFIA/SFCR aligned categories"],
-                ["Cold-chain aware", "Fresh + Frozen handling focus"],
-                ["Source transparency", "Consistency & screening mindset"],
+                [t("Buyer-first"), t("Grocery • Restaurant • Wholesale")],
+                [t("Compliance-first"), t("CFIA/SFCR aligned categories")],
+                [t("Cold-chain aware"), t("Fresh + Frozen handling focus")],
+                [t("Source transparency"), t("Consistency & screening mindset")],
               ].map(([t, d]) => (
                 <div key={t} style={styles.metricCard}>
                   <div style={{ fontWeight: 950, color: "#065f46" }}>{t}</div>
@@ -507,49 +496,47 @@ export default function Page() {
 
             {/* Trusted strip */}
             <div style={styles.trustedWrap}>
-              <div style={styles.trustedLabel}>Trusted by buyers across Canada</div>
+              <div style={styles.trustedLabel}>{t("Trusted by buyers across Canada")}</div>
 
               <div style={styles.trustedGrid}>
                 <div style={styles.trustedItem}>
                   <BuyerIcon type="grocery" />
-                  <span>Grocery Stores</span>
+                  <span>{t("Grocery Stores")}</span>
                 </div>
                 <div style={styles.trustedItem}>
                   <BuyerIcon type="restaurant" />
-                  <span>Restaurants</span>
+                  <span>{t("Restaurants")}</span>
                 </div>
                 <div style={styles.trustedItem}>
                   <BuyerIcon type="wholesale" />
-                  <span>Wholesalers</span>
+                  <span>{t("Wholesalers")}</span>
                 </div>
               </div>
             </div>
 
             {/* Badges + quick stats */}
             <div style={styles.badgeRow}>
-              <div style={styles.badgePill}>CFIA / SFCR-aligned categories</div>
-              <div style={styles.badgePill}>Fresh + Frozen handling focus</div>
-              <div style={styles.badgePill}>
-                B2B: Grocery • Restaurant • Wholesale
-              </div>
+              <div style={styles.badgePill}>{t("CFIA / SFCR-aligned categories")}</div>
+              <div style={styles.badgePill}>{t("Fresh + Frozen handling focus")}</div>
+              <div style={styles.badgePill}>{t("B2B: Grocery • Restaurant • Wholesale")}</div>
             </div>
 
             <div style={styles.statsGrid}>
               <div style={styles.statCard}>
-                <div style={styles.statNumber}>Multi-category</div>
-                <div style={styles.statLabel}>Importer (produce • fish • spices)</div>
+                <div style={styles.statNumber}>{t("Multi-category")}</div>
+                <div style={styles.statLabel}>{t("Importer (produce • fish • spices)")}</div>
               </div>
               <div style={styles.statCard}>
-                <div style={styles.statNumber}>Buyer-first</div>
-                <div style={styles.statLabel}>Quote-ready info capture</div>
+                <div style={styles.statNumber}>{t("Buyer-first")}</div>
+                <div style={styles.statLabel}>{t("Quote-ready info capture")}</div>
               </div>
               <div style={styles.statCard}>
-                <div style={styles.statNumber}>Fast contact</div>
-                <div style={styles.statLabel}>WhatsApp • Phone • Email</div>
+                <div style={styles.statNumber}>{t("Fast contact")}</div>
+                <div style={styles.statLabel}>{t("WhatsApp • Phone • Email")}</div>
               </div>
               <div style={styles.statCard}>
-                <div style={styles.statNumber}>Traceability</div>
-                <div style={styles.statLabel}>Preparedness mindset</div>
+                <div style={styles.statNumber}>{t("Traceability")}</div>
+                <div style={styles.statLabel}>{t("Preparedness mindset")}</div>
               </div>
             </div>
           </div>
@@ -558,15 +545,15 @@ export default function Page() {
 
       {/* Services */}
       <section id="services" style={styles.section}>
-        <h2 style={styles.h2}>Services</h2>
+        <h2 style={styles.h2}>{t("Services")}</h2>
         <div style={styles.grid}>
           {[
-            ["Import to Canada", "Coordination for sourcing, documentation readiness, and delivery support."],
-            ["Export from Canada", "Discuss international market opportunities for Canadian producers and manufacturers."],
-            ["Trade Facilitation", "Explore supplier connections, market entry and shipment planning."],
-            ["Sourcing & Procurement", "Supplier screening, consistency focus, and category planning."],
-            ["Fresh + Frozen Supply", "Handling guidance for produce and frozen seafood categories."],
-            ["B2B Distribution Support", "Support for grocery stores, restaurants, and wholesalers."],
+            [t("Import to Canada"), t("Coordination for sourcing, documentation readiness, and delivery support.")],
+            [t("Export from Canada"), t("Discuss international market opportunities for Canadian producers and manufacturers.")],
+            [t("Trade Facilitation"), t("Explore supplier connections, market entry and shipment planning.")],
+            [t("Sourcing & Procurement"), t("Supplier screening, consistency focus, and category planning.")],
+            [t("Fresh + Frozen Supply"), t("Handling guidance for produce and frozen seafood categories.")],
+            [t("B2B Distribution Support"), t("Support for grocery stores, restaurants, and wholesalers.")],
           ].map(([t, d]) => (
             <div key={t} style={styles.card}>
               <div style={{ fontWeight: 900, fontSize: 16, color: "#065f46" }}>
@@ -580,13 +567,11 @@ export default function Page() {
         </div>
       </section>
 
-      <section style={styles.section}><h2 style={styles.h2}>International trade opportunities</h2><div style={styles.grid}><div style={styles.card}><h3>International suppliers</h3><p>Explore Canadian market entry for your products.</p><a href="/export-to-canada/" style={styles.primaryBtn}>Export to Canada</a></div><div style={styles.card}><h3>Canadian exporters</h3><p>Discuss opportunities to reach international buyers.</p><a href="/canadian-exporters/" style={styles.primaryBtn}>Export from Canada</a></div></div></section>
+      <section style={styles.section}><h2 style={styles.h2}>{t("International trade opportunities")}</h2><div style={styles.grid}><div style={styles.card}><h3>{t("International suppliers")}</h3><p>{t("Explore Canadian market entry for your products.")}</p><a href={localPath(locale, "/export-to-canada/")} style={styles.primaryBtn}>{t("Export to Canada")}</a></div><div style={styles.card}><h3>{t("Canadian exporters")}</h3><p>{t("Discuss opportunities to reach international buyers.")}</p><a href={localPath(locale, "/canadian-exporters/")} style={styles.primaryBtn}>{t("Export from Canada")}</a></div></div></section>
       {/* Products */}
       <section id="products" style={styles.section}>
-        <h2 style={styles.h2}>Products</h2>
-        <div style={{ color: "#6b7280", marginBottom: 14 }}>
-          Importing Food — Buyer-friendly categories (CFIA/SFCR aligned)
-        </div>
+        <h2 style={styles.h2}>{t("Products")}</h2>
+        <div style={{ color: "#6b7280", marginBottom: 14 }}>{t("Importing Food — Buyer-friendly categories (CFIA/SFCR aligned)")}</div>
 
         {/* Buyer Selector */}
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 12 }}>
@@ -605,13 +590,13 @@ export default function Page() {
                 boxShadow: buyer === b.key ? "0 6px 16px rgba(16,185,129,0.25)" : "none",
               }}
             >
-              {b.label}
+              {t(b.label)}
             </button>
           ))}
         </div>
 
         <div style={{ color: "#059669", marginBottom: 18, fontSize: 13, fontWeight: 800 }}>
-          {buyerSegments.find((x) => x.key === buyer)?.tagline}
+          {t(buyerSegments.find((x) => x.key === buyer)?.tagline ?? "")}
         </div>
 
         <div style={styles.grid}>
@@ -623,21 +608,18 @@ export default function Page() {
 
               <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
                 {g.items.map((it) => (
-                  <div key={it.cfia} style={styles.innerCard}>
-                    <div style={{ fontWeight: 950, color: "#111827" }}>{it.name}</div>
+                  <div key={t(it.cfia)} style={styles.innerCard}>
+                    <div style={{ fontWeight: 950, color: "#111827" }}>{t(it.name)}</div>
                     <div style={{ color: "#6b7280", fontSize: 13, marginTop: 6, lineHeight: 1.6 }}>
-                      <b>Examples:</b> {it.examples}
+                      <b>{t("Examples:")}</b> {t(it.examples)}
                     </div>
-                    <div style={{ color: "#9ca3af", fontSize: 11, marginTop: 8 }}>
-                      CFIA/SFCR: {it.cfia}
+                    <div style={{ color: "#9ca3af", fontSize: 11, marginTop: 8 }}>{t("CFIA/SFCR:") + " "}{t(it.cfia)}
                     </div>
                   </div>
                 ))}
               </div>
 
-              <a href="#contact" style={{ ...styles.primaryBtn, display: "inline-block", marginTop: 14 }}>
-                Request Quote
-              </a>
+              <a href="#contact" style={{ ...styles.primaryBtn, display: "inline-block", marginTop: 14 }}>{t("Request Quote")}</a>
             </div>
           ))}
         </div>
@@ -645,45 +627,35 @@ export default function Page() {
 
       {/* Compliance */}
       <section id="compliance" style={styles.section}>
-        <h2 style={styles.h2}>Compliance</h2>
+        <h2 style={styles.h2}>{t("Compliance")}</h2>
         <div style={styles.card}>
-          <p style={styles.p}>
-            We operate with a compliance-first approach aligned with Canadian requirements.
-            Documentation summaries and process overviews can be shared on request.
-          </p>
+          <p style={styles.p}>{t("We operate with a compliance-first approach aligned with Canadian requirements. Documentation summaries and process overviews can be shared on request.")}</p>
           <ul style={{ color: "#6b7280", lineHeight: 1.9, margin: 0, paddingLeft: 18 }}>
-            <li>SFCR aligned operations</li>
-            <li>Preventive control mindset (PCP-ready)</li>
-            <li>Traceability & recall preparedness</li>
-            <li>Commodity-specific handling: fresh produce & frozen seafood</li>
+            <li>{t("SFCR aligned operations")}</li>
+            <li>{t("Preventive control mindset (PCP-ready)")}</li>
+            <li>{t("Traceability & recall preparedness")}</li>
+            <li>{t("Commodity-specific handling: fresh produce & frozen seafood")}</li>
           </ul>
         </div>
       </section>
 
       {/* Contact / Quote */}
       <section id="contact" style={{ ...styles.section, paddingBottom: 110 }}>
-        <h2 style={styles.h2}>Contact / Request a Quote</h2>
-        <div style={{ color: "#6b7280", marginBottom: 16, lineHeight: 1.6 }}>
-          Reach us via WhatsApp, phone, or email—whichever is easiest.
-        </div>
+        <h2 style={styles.h2}>{t("Contact / Request a Quote")}</h2>
+        <div style={{ color: "#6b7280", marginBottom: 16, lineHeight: 1.6 }}>{t("Reach us via WhatsApp, phone, or email—whichever is easiest.")}</div>
 
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 14 }}>
-          <a href={waLink} target="_blank" rel="noreferrer" style={styles.primaryBtn}>
-            WhatsApp Us
-          </a>
-          <a href={`tel:${CONTACT.phoneTel}`} style={styles.secondaryBtn}>
-            Call: {CONTACT.phoneDisplay}
+          <a href={waLink} target="_blank" rel="noreferrer" style={styles.primaryBtn}>{t("WhatsApp Us")}</a>
+          <a href={`tel:${CONTACT.phoneTel}`} style={styles.secondaryBtn}>{t("Call:") + " "}{CONTACT.phoneDisplay}
           </a>
           <a
             href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(
-              "Quote Request - DOOKAN INC"
+              t("Quote Request - DOOKAN INC")
             )}&body=${encodeURIComponent(
-              "Hi DOOKAN INC,\n\nI would like to request a quote.\n\nBuyer Type:\nProducts:\nQuantity:\nDelivery City:\nFrequency:\n\nThanks,\n"
+              t("Hi DOOKAN INC,\n\nI would like to request a quote.\n\nBuyer Type:\nProducts:\nQuantity:\nDelivery City:\nFrequency:\n\nThanks,\n")
             )}`}
             style={styles.secondaryBtn}
-          >
-            Email Us
-          </a>
+          >{t("Email Us")}</a>
           <a
   href={SOCIAL.messenger}
   target="_blank"
@@ -695,59 +667,54 @@ export default function Page() {
 
         </div>
 
-        <div style={styles.contactGrid}>
+        <div style={styles.contactGrid} className="dookan-contact-grid">
           <div style={styles.card}>
             <form style={{display:"grid",gap:10}} onSubmit={(e) => {
               e.preventDefault();
               const data = new FormData(e.currentTarget);
-              const message = "DOOKAN INC - Business inquiry\n" + Array.from(data.entries()).map(([key,value]) => key + ": " + String(value)).join("\n");
+              const message = t("DOOKAN INC - Business inquiry\n") + Array.from(data.entries()).map(([key,value]) => key + ": " + String(value)).join("\n");
               const channel = (e.nativeEvent as SubmitEvent).submitter?.getAttribute("value");
               if(channel === "whatsapp") window.open("https://wa.me/" + CONTACT.whatsappNumberIntl + "?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
-              else window.location.href = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent("Business inquiry - DOOKAN INC") + "&body=" + encodeURIComponent(message);
+              else window.location.href = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent(t("Business inquiry - DOOKAN INC")) + "&body=" + encodeURIComponent(message);
             }}>
-              <label>Inquiry type<select name="Inquiry type" required style={styles.input}><option value="">Select inquiry type</option><option>International supplier - export to Canada</option><option>Canadian exporter - export from Canada</option><option>Canadian grocery or restaurant buyer</option><option>Wholesale and distribution</option><option>Other trade inquiry</option></select></label>
-              <label>Full name<input name="Full name" autoComplete="name" required style={styles.input}/></label>
-              <label>Company<input name="Company" autoComplete="organization" required style={styles.input}/></label>
-              <label>Email<input name="Email" type="email" autoComplete="email" required style={styles.input}/></label>
-              <label>Phone / WhatsApp<input name="Phone" type="tel" autoComplete="tel" style={styles.input}/></label>
-              <label>Country and city<input name="Location" required style={styles.input}/></label>
-              <label>Target market or destination<input name="Destination" style={styles.input}/></label>
-              <label>Products<input name="Products" required style={styles.input}/></label>
-              <label>Estimated quantity<input name="Quantity" style={styles.input}/></label>
-              <label>Frequency<select name="Frequency" style={styles.input}><option>Not yet determined</option><option>One-time</option><option>Weekly</option><option>Monthly</option><option>Other</option></select></label>
-              <label>Additional details<textarea name="Notes" rows={4} style={{...styles.input,resize:"vertical"}}/></label>
+              <label>{t("Inquiry type")}<select name={t("Inquiry type")} required style={styles.input}><option value="">{t("Select inquiry type")}</option><option>{t("International supplier - export to Canada")}</option><option>{t("Canadian exporter - export from Canada")}</option><option>{t("Canadian grocery or restaurant buyer")}</option><option>{t("Wholesale and distribution")}</option><option>{t("Other trade inquiry")}</option></select></label>
+              <label>{t("Full name")}<input name={t("Full name")} autoComplete="name" required style={styles.input}/></label>
+              <label>{t("Company")}<input name={t("Company")} autoComplete="organization" required style={styles.input}/></label>
+              <label>{t("Email")}<input name={t("Email")} type="email" autoComplete="email" required style={styles.input}/></label>
+              <label>{t("Phone / WhatsApp")}<input name={t("Phone")} type="tel" autoComplete="tel" style={styles.input}/></label>
+              <label>{t("Country and city")}<input name={t("Location")} required style={styles.input}/></label>
+              <label>{t("Target market or destination")}<input name={t("Destination")} style={styles.input}/></label>
+              <label>{t("Products")}<input name={t("Products")} required style={styles.input}/></label>
+              <label>{t("Estimated quantity")}<input name={t("Quantity")} style={styles.input}/></label>
+              <label>{t("Frequency")}<select name={t("Frequency")} style={styles.input}><option>{t("Not yet determined")}</option><option>{t("One-time")}</option><option>{t("Weekly")}</option><option>{t("Monthly")}</option><option>{t("Other")}</option></select></label>
+              <label>{t("Additional details")}<textarea name={t("Notes")} rows={4} style={{...styles.input,resize:"vertical"}}/></label>
               <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
-                <button type="submit" value="whatsapp" style={styles.primaryBtn}>Continue to WhatsApp</button>
-                <button type="submit" value="email" style={styles.secondaryBtn}>Continue to Email</button>
+                <button type="submit" value="whatsapp" style={styles.primaryBtn}>{t("Continue to WhatsApp")}</button>
+                <button type="submit" value="email" style={styles.secondaryBtn}>{t("Continue to Email")}</button>
               </div>
-              <p style={{fontSize:12,color:"#6b7280"}}>Your details will be included in a draft message. Review and send it in WhatsApp or your email app. This form does not send or store inquiries automatically.</p>
+              <p style={{fontSize:12,color:"#6b7280"}}>{t("Your details will be included in a draft message. Review and send it in WhatsApp or your email app. This form does not send or store inquiries automatically.")}</p>
             </form>
           </div>
           <div style={styles.card}>
-            <div style={{ fontWeight: 950, marginBottom: 10, color: "#065f46" }}>
-              Direct Contact
-            </div>
+            <div style={{ fontWeight: 950, marginBottom: 10, color: "#065f46" }}>{t("Direct Contact")}</div>
             <div style={{ color: "#6b7280", lineHeight: 1.8 }}>
-              <div><b>WhatsApp:</b> {CONTACT.phoneDisplay}</div>
-              <div><b>Phone:</b> {CONTACT.phoneDisplay}</div>
-              <div><b>Email:</b> {CONTACT.email}</div>
+              <div><b>{t("WhatsApp:")}</b> {CONTACT.phoneDisplay}</div>
+              <div><b>{t("Phone:")}</b> {CONTACT.phoneDisplay}</div>
+              <div><b>{t("Email:")}</b> {CONTACT.email}</div>
             </div>
 <div>
-  <b>Messenger:</b>{" "}
+  <b>{t("Messenger:")}</b>{" "}
   <a
     href={SOCIAL.messenger}
     target="_blank"
     rel="noreferrer"
     style={{ color: "#1877F2", fontWeight: 800, textDecoration: "none" }}
-  >
-    Chat on Facebook
-  </a>
+  >{t("Chat on Facebook")}</a>
 </div>
 
             <div style={{ marginTop: 14, color: "#6b7280", fontSize: 13, lineHeight: 1.6 }}>
-              <b>Buyers:</b> Grocery • Restaurant • Wholesale<br />
-              <b>Activity:</b> Import, export and trade inquiries
-            </div>
+              <b>{t("Buyers:")}</b>{" " + t("Grocery • Restaurant • Wholesale")}<br />
+              <b>{t("Activity:")}</b>{" " + t("Import, export and trade inquiries")}</div>
           </div>
         </div>
       </section>
@@ -766,16 +733,14 @@ export default function Page() {
           textAlign: "center",
         }} 
       >
-       <div>© {new Date().getFullYear()} DOOKAN INC. All rights reserved.</div>
+       <div>© {new Date().getFullYear()}{" " + t("DOOKAN INC. All rights reserved.")}</div>
 
   
       </footer>
 
       {/* Mobile sticky CTA (optional) */}
       <div className="show-sticky-cta" style={styles.stickyCta}>
-        <a href="#contact" style={styles.stickyPrimary}>
-          Request Quote
-        </a>
+        <a href="#contact" style={styles.stickyPrimary}>{t("Request Quote")}</a>
         <a href={waLink} target="_blank" rel="noreferrer" style={styles.stickySecondary}>
           WhatsApp
         </a>
@@ -784,13 +749,12 @@ export default function Page() {
       {/* ✅ Floating Hover Chat Widget (WhatsApp + Messenger + Facebook) */}
 <div
   style={styles.chatWrap}
-  onMouseEnter={() => setChatOpen(true)}
-  onMouseLeave={() => setChatOpen(false)}
+  ref={chatRef}
 >
   {/* Panel */}
   {chatOpen && (
     <div style={styles.chatPanel}>
-      <div style={styles.chatPanelTitle}>Chat with DOOKAN INC</div>
+      <div style={styles.chatPanelTitle}>{t("Chat with DOOKAN INC")}</div>
 
       <a
         href={waLink}
@@ -804,7 +768,7 @@ export default function Page() {
         </span>
         <div style={{ display: "grid" }}>
           <span style={styles.chatItemTitle}>WhatsApp</span>
-          <span style={styles.chatItemSub}>Fastest response</span>
+          <span style={styles.chatItemSub}>{t("Fastest response")}</span>
         </div>
       </a>
 
@@ -820,7 +784,7 @@ export default function Page() {
         </span>
         <div style={{ display: "grid" }}>
           <span style={styles.chatItemTitle}>Messenger</span>
-          <span style={styles.chatItemSub}>Facebook chat</span>
+          <span style={styles.chatItemSub}>{t("Facebook chat")}</span>
         </div>
       </a>
 
@@ -835,17 +799,15 @@ export default function Page() {
           <IconFacebook />
         </span>
         <div style={{ display: "grid" }}>
-          <span style={styles.chatItemTitle}>Facebook Page</span>
-          <span style={styles.chatItemSub}>Visit our page</span>
+          <span style={styles.chatItemTitle}>{t("Facebook Page")}</span>
+          <span style={styles.chatItemSub}>{t("Visit our page")}</span>
         </div>
       </a>
     </div>
   )}
 
   {/* Floating Button */}
-  <button type="button" style={styles.chatFab} aria-label="Chat options">
-    💬 Chat
-  </button>
+  <button type="button" style={styles.chatFab} onClick={() => setChatOpen(v => !v)} aria-expanded={chatOpen} aria-label={t("Chat options")}>{t("💬 Chat")}</button>
 </div>
 
 
@@ -1290,3 +1252,4 @@ footerLink: {
       border: "1px solid #e5e7eb",
     },
   };
+

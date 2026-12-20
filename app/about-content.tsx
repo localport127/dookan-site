@@ -1,5 +1,7 @@
 "use client";
 
+import { type Locale, translate, localPath } from "./locale";
+import LanguageSwitch from "./language-switch";
 import { useMemo } from "react";
 
 const CONTACT = {
@@ -40,10 +42,11 @@ const schemaOrgAbout = {
 
 const HERO_BG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='260' viewBox='0 0 900 260'%3E%3Cdefs%3E%3CradialGradient id='g' cx='20%25' cy='20%25' r='80%25'%3E%3Cstop offset='0%25' stop-color='%2310b981' stop-opacity='0.18'/%3E%3Cstop offset='55%25' stop-color='%2310b981' stop-opacity='0.08'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='900' height='260' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%2310b981' stroke-opacity='0.12'%3E%3Cpath d='M0 210 C 120 160, 220 260, 360 210 S 600 160, 740 210 S 840 260, 900 210'/%3E%3Cpath d='M0 170 C 140 120, 250 220, 390 170 S 630 120, 770 170 S 860 220, 900 170'/%3E%3C/g%3E%3C/svg%3E")`;
 
-export default function AboutPage() {
+export default function AboutPage({locale}: {locale: Locale}) {
+  const t = (value: string) => translate(locale, value);
   const waText = useMemo(() => {
-    return "Hi DOOKAN INC, I want to know more about your import services and request a quote.";
-  }, []);
+    return t("Hi DOOKAN INC, I want to know more about your import services and request a quote.");
+  }, [locale]);
 
   const waLink = `https://wa.me/${CONTACT.whatsappNumberIntl}?text=${encodeURIComponent(
     waText
@@ -53,18 +56,18 @@ export default function AboutPage() {
     <main style={styles.page}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaOrgAbout) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({...schemaOrgAbout, description: t(schemaOrgAbout.description)}) }}
       />
 
       {/* Header (same vibe) */}
       <header style={styles.headerWrap}>
-        <div style={styles.header}>
-          <a href="/" style={{ textDecoration: "none" }}>
+        <div style={styles.header} className="dookan-header">
+          <a href={localPath(locale, "/")} style={{ textDecoration: "none" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
               <div style={styles.logoBox}>
                 <img
                   src="/logo.png"
-                  alt="DOOKAN INC - Food Importer in Canada"
+                  alt={t("DOOKAN INC - Food Importer in Canada")}
                   style={{
                     width: 44,
                     height: 44,
@@ -76,25 +79,21 @@ export default function AboutPage() {
 
               <div style={{ display: "flex", flexDirection: "column", lineHeight: 1 }}>
                 <div style={styles.brandName}>DOOKAN INC</div>
-                <div style={styles.brandTagline}>From Source to Global Markets</div>
+                <div style={styles.brandTagline}>{t("From Source to Global Markets")}</div>
               </div>
             </div>
           </a>
 
-          <nav style={styles.nav}>
-            <a lang="fr-CA" hrefLang="fr-CA" href="/fr/about/" style={{color:"#065f46",fontWeight:800}}>Français</a>
-            <a href="/#services" style={styles.navLink}>
-              <span style={styles.navIcon}>🛠️</span>Services
-            </a>
-            <a href="/#products" style={styles.navLink}>
-              <span style={styles.navIcon}>📦</span>Products
-            </a>
-            <a href="/#compliance" style={styles.navLink}>
-              <span style={styles.navIcon}>🛡️</span>Compliance
-            </a>
-            <a href="/#contact" style={styles.navLink}>
-              <span style={styles.navIcon}>📞</span>Contact
-            </a>
+          <nav style={styles.nav} aria-label={locale === "fr" ? "Navigation principale" : "Main navigation"}>
+<LanguageSwitch locale={locale} page="about"/>
+            <a href={localPath(locale, "/#services")} style={styles.navLink}>
+              <span style={styles.navIcon}>🛠️</span>{t("Services")}</a>
+            <a href={localPath(locale, "/#products")} style={styles.navLink}>
+              <span style={styles.navIcon}>📦</span>{t("Products")}</a>
+            <a href={localPath(locale, "/#compliance")} style={styles.navLink}>
+              <span style={styles.navIcon}>🛡️</span>{t("Compliance")}</a>
+            <a href={localPath(locale, "/#contact")} style={styles.navLink}>
+              <span style={styles.navIcon}>📞</span>{t("Contact")}</a>
           </nav>
         </div>
       </header>
@@ -103,31 +102,26 @@ export default function AboutPage() {
       <section style={styles.section}>
         <div style={styles.heroCard}>
           <div style={{ display: "grid", gap: 10 }}>
-            <h1 style={styles.h1}>
-              About{" "}
+            <h1 style={styles.h1}>{t("About")}{" "}
               <span style={{ color: "#10b981" }}>
                 DOOKAN INC
               </span>
             </h1>
 
-            <p style={styles.p}>
-              DOOKAN INC is a Canada-based import partner focused on compliant sourcing and
-              reliable supply for <b>fresh vegetables & fruits</b>, <b>spices & pantry goods</b>,
-              and <b>frozen fish & seafood</b>—supporting grocery stores, restaurants, and wholesalers.
-            </p>
+            <p style={styles.p}>{t("DOOKAN INC is a Canada-based import partner focused on compliant sourcing and reliable supply for") + " "}<b>{t("fresh vegetables & fruits")}</b>, <b>{t("spices & pantry goods")}</b>{t(", and") + " "}<b>{t("frozen fish & seafood")}</b>{t("—supporting grocery stores, restaurants, and wholesalers.")}</p>
 
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 6 }}>
-              <a href="/#contact" style={styles.primaryBtn}>Request a Quote</a>
-              <a href="/" style={styles.secondaryBtn}>Back to Home</a>
+              <a href={localPath(locale, "/#contact")} style={styles.primaryBtn}>{t("Request a Quote")}</a>
+              <a href={localPath(locale, "/")} style={styles.secondaryBtn}>{t("Back to Home")}</a>
               <a href={waLink} target="_blank" rel="noreferrer" style={styles.secondaryBtn}>
                 WhatsApp
               </a>
             </div>
 
             <div style={styles.badgeRow}>
-              <div style={styles.badgePill}>Canada-based B2B importer</div>
-              <div style={styles.badgePill}>Compliance-first mindset</div>
-              <div style={styles.badgePill}>Fresh + Frozen handling focus</div>
+              <div style={styles.badgePill}>{t("Canada-based B2B importer")}</div>
+              <div style={styles.badgePill}>{t("Compliance-first mindset")}</div>
+              <div style={styles.badgePill}>{t("Fresh + Frozen handling focus")}</div>
             </div>
           </div>
         </div>
@@ -137,34 +131,27 @@ export default function AboutPage() {
       <section style={styles.section}>
         <div style={styles.grid}>
           <div style={styles.card}>
-            <div style={styles.cardTitle}>What we do</div>
-            <div style={styles.cardText}>
-              We connect trusted sources with Canadian markets—helping buyers get
-              consistent supply with buyer-friendly packaging, planned shipments,
-              and documentation readiness.
-            </div>
+            <div style={styles.cardTitle}>{t("What we do")}</div>
+            <div style={styles.cardText}>{t("We connect trusted sources with Canadian markets—helping buyers get consistent supply with buyer-friendly packaging, planned shipments, and documentation readiness.")}</div>
 
             <ul style={styles.ul}>
-              <li>Fresh produce & leafy greens planning</li>
-              <li>Frozen fish & seafood (cold-chain aware)</li>
-              <li>Spices, pantry & mixed grocery loads</li>
-              <li>Support for grocery, restaurant & wholesale buyers</li>
+              <li>{t("Fresh produce & leafy greens planning")}</li>
+              <li>{t("Frozen fish & seafood (cold-chain aware)")}</li>
+              <li>{t("Spices, pantry & mixed grocery loads")}</li>
+              <li>{t("Support for grocery, restaurant & wholesale buyers")}</li>
             </ul>
           </div>
 
           <div style={styles.card}>
-            <div style={styles.cardTitle}>Why buyers choose us</div>
-            <div style={styles.cardText}>
-              We focus on the things buyers care about most: reliability, quality,
-              and clear communication—so your operations stay smooth.
-            </div>
+            <div style={styles.cardTitle}>{t("Why buyers choose us")}</div>
+            <div style={styles.cardText}>{t("We focus on the things buyers care about most: reliability, quality, and clear communication—so your operations stay smooth.")}</div>
 
             <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
               {[
-                ["Buyer-first planning", "Quote-ready, clear product + quantity + city workflow."],
-                ["Consistency mindset", "Supplier screening and repeatable sourcing."],
-                ["Compliance-first", "Aligned approach with CFIA/SFCR categories."],
-                ["Fast response", "WhatsApp + email + Messenger options available."],
+                [t("Buyer-first planning"), t("Quote-ready, clear product + quantity + city workflow.")],
+                [t("Consistency mindset"), t("Supplier screening and repeatable sourcing.")],
+                [t("Compliance-first"), t("Aligned approach with CFIA/SFCR categories.")],
+                [t("Fast response"), t("WhatsApp + email + Messenger options available.")],
               ].map(([t, d]) => (
                 <div key={t} style={styles.innerCard}>
                   <div style={{ fontWeight: 950, color: "#065f46" }}>{t}</div>
@@ -177,24 +164,21 @@ export default function AboutPage() {
           </div>
 
           <div style={styles.card}>
-            <div style={styles.cardTitle}>Our promise</div>
-            <div style={styles.cardText}>
-              We aim to be a long-term partner—not just a supplier. You’ll get clear timelines,
-              consistent updates, and buyer-friendly delivery planning.
-            </div>
+            <div style={styles.cardTitle}>{t("Our promise")}</div>
+            <div style={styles.cardText}>{t("We aim to be a long-term partner—not just a supplier. You’ll get clear timelines, consistent updates, and buyer-friendly delivery planning.")}</div>
 
             <div style={{ marginTop: 14, display: "grid", gap: 10 }}>
               <div style={styles.innerCard}>
-                <div style={{ fontWeight: 950, color: "#111827" }}>Quality & transparency</div>
-                <div style={styles.smallText}>Clear product details, handling notes, and honest availability.</div>
+                <div style={{ fontWeight: 950, color: "#111827" }}>{t("Quality & transparency")}</div>
+                <div style={styles.smallText}>{t("Clear product details, handling notes, and honest availability.")}</div>
               </div>
               <div style={styles.innerCard}>
-                <div style={{ fontWeight: 950, color: "#111827" }}>Supply planning</div>
-                <div style={styles.smallText}>Weekly/daily replenishment support based on your buyer type.</div>
+                <div style={{ fontWeight: 950, color: "#111827" }}>{t("Supply planning")}</div>
+                <div style={styles.smallText}>{t("Weekly/daily replenishment support based on your buyer type.")}</div>
               </div>
               <div style={styles.innerCard}>
-                <div style={{ fontWeight: 950, color: "#111827" }}>Responsiveness</div>
-                <div style={styles.smallText}>Fastest responses via WhatsApp; Messenger available too.</div>
+                <div style={{ fontWeight: 950, color: "#111827" }}>{t("Responsiveness")}</div>
+                <div style={styles.smallText}>{t("Fastest responses via WhatsApp; Messenger available too.")}</div>
               </div>
             </div>
           </div>
@@ -204,10 +188,8 @@ export default function AboutPage() {
       {/* Contact mini-card */}
       <section style={{ ...styles.section, paddingBottom: 110 }}>
         <div style={styles.card}>
-          <div style={styles.cardTitle}>Contact</div>
-          <div style={styles.cardText}>
-            Want pricing, availability, or shipment planning? Message us with your product list + quantity + delivery city.
-          </div>
+          <div style={styles.cardTitle}>{t("Contact")}</div>
+          <div style={styles.cardText}>{t("Want pricing, availability, or shipment planning? Message us with your product list + quantity + delivery city.")}</div>
 
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 12 }}>
             <a href={waLink} target="_blank" rel="noreferrer" style={styles.primaryBtn}>
@@ -218,23 +200,18 @@ export default function AboutPage() {
             </a>
             <a
               href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(
-                "About DOOKAN INC - Quote Request"
+                t("About DOOKAN INC - Quote Request")
               )}`}
               style={styles.secondaryBtn}
-            >
-              Email
-            </a>
-            <a href={`tel:${CONTACT.phoneTel}`} style={styles.secondaryBtn}>
-              Call
-            </a>
+            >{t("Email")}</a>
+            <a href={`tel:${CONTACT.phoneTel}`} style={styles.secondaryBtn}>{t("Call")}</a>
           </div>
         </div>
       </section>
 
       {/* Footer centered */}
       <footer style={styles.footer}>
-        © {new Date().getFullYear()} DOOKAN INC. All rights reserved.
-      </footer>
+        © {new Date().getFullYear()}{" " + t("DOOKAN INC. All rights reserved.")}</footer>
     </main>
   );
 }
@@ -406,3 +383,4 @@ const styles: Record<string, React.CSSProperties> = {
     textAlign: "center",
   },
 };
+

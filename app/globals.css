@@ -44,3 +44,45 @@ a[aria-label="WhatsApp"]:hover {
   transform: translateY(-2px);
   transition: transform 180ms ease;
 }
+
+
+/* Language selector is a normal, crawlable navigation link on every page. */
+.dookan-language {
+  display:inline-flex;
+  flex-shrink:0;
+  align-items:center;
+  border:1px solid #c8d9d1;
+  border-radius:999px;
+  padding:3px;
+  gap:2px;
+  background:white;
+}
+.dookan-language a {
+  display:inline-block;
+  text-decoration:none;
+  padding:7px 10px !important;
+  border-radius:999px;
+  font-size:13px !important;
+  font-weight:800;
+  color:#065f46 !important;
+  line-height:1.2;
+}
+.dookan-language a[aria-current="page"] {
+  color:white !important;
+  background:#065f46;
+}
+.dookan-language a:focus-visible {outline:2px solid #047857;outline-offset:3px;}
+.dookan-trade-footer {padding:24px 20px 72px;text-align:center;}
+.dookan-trade-footer nav {display:flex;flex-wrap:wrap;gap:12px 22px;justify-content:center;}
+.dookan-trade-footer a {color:#065f46;font-weight:700;font-size:14px;}
+*, *::before, *::after {box-sizing:border-box;}
+@media(max-width:800px) {
+  .dookan-header {flex-wrap:wrap;}
+  .dookan-header nav {justify-content:flex-start !important;}
+  .dookan-contact-grid {grid-template-columns:minmax(0,1fr) !important;}
+}
+@media(max-width:480px) {
+  main h1 {font-size:clamp(26px,8vw,38px) !important;overflow-wrap:anywhere;}
+  main section {padding-left:14px !important;padding-right:14px !important;}
+  header:has(.dookan-header) {position:relative !important;}
+}

@@ -1,13 +1,83 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://dookan.ca/</loc></url>
-<url><loc>https://dookan.ca/fr/</loc></url>
-<url><loc>https://dookan.ca/about/</loc></url>
-<url><loc>https://dookan.ca/fr/about/</loc></url>
-<url><loc>https://dookan.ca/export-to-canada/</loc></url>
-<url><loc>https://dookan.ca/fr/export-to-canada/</loc></url>
-<url><loc>https://dookan.ca/canadian-exporters/</loc></url>
-<url><loc>https://dookan.ca/fr/canadian-exporters/</loc></url>
-<url><loc>https://dookan.ca/food-import-canada/</loc></url>
-<url><loc>https://dookan.ca/fr/food-import-canada/</loc></url>
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://dookan.ca/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dookan.ca/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://dookan.ca/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dookan.ca/fr/" />
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://dookan.ca/fr/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dookan.ca/" />
+  </url>
+  <url>
+    <loc>https://dookan.ca/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dookan.ca/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://dookan.ca/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dookan.ca/fr/" />
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://dookan.ca/fr/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dookan.ca/" />
+  </url>
+  <url>
+    <loc>https://dookan.ca/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dookan.ca/about/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://dookan.ca/about/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dookan.ca/fr/about/" />
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://dookan.ca/fr/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dookan.ca/about/" />
+  </url>
+  <url>
+    <loc>https://dookan.ca/fr/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dookan.ca/about/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://dookan.ca/about/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dookan.ca/fr/about/" />
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://dookan.ca/fr/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dookan.ca/about/" />
+  </url>
+  <url>
+    <loc>https://dookan.ca/canadian-exporters/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dookan.ca/canadian-exporters/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://dookan.ca/canadian-exporters/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dookan.ca/fr/canadian-exporters/" />
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://dookan.ca/fr/canadian-exporters/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dookan.ca/canadian-exporters/" />
+  </url>
+  <url>
+    <loc>https://dookan.ca/fr/canadian-exporters/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dookan.ca/canadian-exporters/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://dookan.ca/canadian-exporters/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dookan.ca/fr/canadian-exporters/" />
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://dookan.ca/fr/canadian-exporters/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dookan.ca/canadian-exporters/" />
+  </url>
+  <url>
+    <loc>https://dookan.ca/export-to-canada/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dookan.ca/export-to-canada/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://dookan.ca/export-to-canada/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dookan.ca/fr/export-to-canada/" />
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://dookan.ca/fr/export-to-canada/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dookan.ca/export-to-canada/" />
+  </url>
+  <url>
+    <loc>https://dookan.ca/fr/export-to-canada/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dookan.ca/export-to-canada/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://dookan.ca/export-to-canada/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dookan.ca/fr/export-to-canada/" />
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://dookan.ca/fr/export-to-canada/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dookan.ca/export-to-canada/" />
+  </url>
+  <url>
+    <loc>https://dookan.ca/food-import-canada/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dookan.ca/food-import-canada/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://dookan.ca/food-import-canada/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dookan.ca/fr/food-import-canada/" />
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://dookan.ca/fr/food-import-canada/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dookan.ca/food-import-canada/" />
+  </url>
+  <url>
+    <loc>https://dookan.ca/fr/food-import-canada/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dookan.ca/food-import-canada/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://dookan.ca/food-import-canada/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dookan.ca/fr/food-import-canada/" />
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://dookan.ca/fr/food-import-canada/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dookan.ca/food-import-canada/" />
+  </url>
 </urlset>
