@@ -1,9 +1,9 @@
 const test=require("node:test"),assert=require("node:assert/strict"),vm=require("node:vm"),fs=require("node:fs");
-function setup(responses){
- let handle,calls=[];
- const context={Deno:{env:{get:k=>k==="SUPABASE_URL"?"https://db.example":"service-key"},serve:f=>handle=f},fetch:async(url,opts)=>{calls.push([url,opts]);return responses.shift()||new Response("{}",{status:500});},Response,Uint8Array,TextDecoder,Set};
+function setup(responses,mail=false){
+ let handle,calls=[],jobs=[];
+ const context={Deno:{env:{get:k=>k==="SUPABASE_URL"?"https://db.example":k==="SUPABASE_SERVICE_ROLE_KEY"?"service-key":k==="SMTP2GO_API_KEY"&&mail?"test-mail-key":undefined},serve:f=>handle=f},fetch:async(url,opts)=>{calls.push([url,opts]);return responses.shift()||new Response("{}",{status:500});},Response,Uint8Array,TextDecoder,Set,AbortSignal,EdgeRuntime:{waitUntil:p=>jobs.push(p)}};
  vm.runInNewContext(fs.readFileSync(__dirname+"/business-enquiry.js","utf8"),context);
- return {handle,calls};
+ return {handle,calls,jobs};
 }
 const auth=()=>Response.json({id:"verified-user",email:"verified@example.invalid",email_confirmed_at:"2026-12-21",is_anonymous:false});
 const data={request_id:"7ae045a0-26fd-4e2f-8cff-9bc500c68d90",full_name:"Test A",company_name:"Test B",country:"CA",enquiry_type:"quotation",requirements:"An example requirement",locale:"en",privacy_accepted:true,user_id:"forged"};
@@ -16,3 +16,12 @@ test("submission only uses verified user identity",async()=>{const {handle,calls
 test("admin membership is enforced",async()=>{const {handle,calls}=setup([auth(),Response.json([])]);assert.equal((await handle(req({action:"admin_list"}))).status,403);assert.equal(calls.length,2)});
 test("authorized admin can read inbox",async()=>{const {handle,calls}=setup([auth(),Response.json([{user_id:"verified-user"}]),Response.json([{reference:"DK-example"}])]);const response=await handle(req({action:"admin_list",page:0}));assert.equal(response.status,200);assert.equal((await response.json()).entries.length,1);assert.equal(calls.length,3)});
 test("rate limit returns 429",async()=>{const {handle}=setup([auth(),Response.json({message:"enquiry_limit"},{status:400})]);assert.equal((await handle(req())).status,429)});
+
+const ref="DK-7ae045a0-26fd-4e2f-8cff-9bc500c68d90";
+const member=()=>Response.json([{user_id:"verified-user"}]);
+test("customer cannot read another enquiry or change status",async()=>{for(const action of ["admin_detail","admin_status","admin_note","admin_reply","admin_process_mail"]){const {handle,calls}=setup([auth(),Response.json([])]);assert.equal((await handle(req({action,reference:ref}))).status,403);assert.equal(calls.length,2);}});
+test("alert goes only to both staff recipients, with no customer details",async()=>{const {handle,calls,jobs}=setup([auth(),Response.json({reference:ref}),Response.json({id:"queue",kind:"new_enquiry",reference:ref,email:"customer@example.invalid"}),Response.json({data:{succeeded:2,failed:0}}),new Response(null,{status:204})],true);assert.equal((await handle(req())).status,200);await Promise.all(jobs);const sent=JSON.parse(calls[3][1].body);assert.deepEqual(sent.to,["riaz@dookan.ca","info@dookan.ca"]);assert.ok(!sent.text_body.includes("customer@"));assert.equal(JSON.parse(calls[4][1].body).p_success,true);});
+test("partial delivery does not count as sent",async()=>{const {handle,calls,jobs}=setup([auth(),Response.json({reference:ref}),Response.json({id:"queue",kind:"new_enquiry",reference:ref}),Response.json({data:{succeeded:1,failed:1}}),new Response(null,{status:204})],true);await handle(req());await Promise.all(jobs);assert.equal(JSON.parse(calls[4][1].body).p_success,false);});
+test("reply sends to database recipient, not supplied recipient, and tracks provider acceptance",async()=>{const {handle,calls,jobs}=setup([auth(),member(),Response.json({ok:true}),Response.json({id:"queue",kind:"staff_reply",reference:ref,email:"verified@example.invalid",body:"Reply text",locale:"en"}),Response.json({data:{succeeded:1,failed:0}}),new Response(null,{status:204})],true);const res=await handle(req({action:"admin_reply",reference:ref,request_id:data.request_id,value:"Reply text",email:"forged@example.invalid"}));assert.equal(res.status,200);await Promise.all(jobs);assert.deepEqual(JSON.parse(calls[4][1].body).to,["verified@example.invalid"]);});
+test("reply blocked when mail key missing",async()=>{const {handle,calls}=setup([auth(),member()]);assert.equal((await handle(req({action:"admin_reply",reference:ref,request_id:data.request_id,value:"Hello"}))).status,400);assert.equal(calls.length,2);});
+test("note never triggers email",async()=>{const {handle,calls,jobs}=setup([auth(),member(),Response.json({ok:true})],true);assert.equal((await handle(req({action:"admin_note",reference:ref,request_id:data.request_id,value:"Private note"}))).status,200);assert.equal(calls.length,3);assert.equal(jobs.length,0);});
