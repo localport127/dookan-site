@@ -65,6 +65,38 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dookan.ca/export-to-canada/" />
   </url>
   <url>
+    <loc>https://dookan.ca/canadian-export-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dookan.ca/canadian-export-guide/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://dookan.ca/canadian-export-guide/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dookan.ca/fr/canadian-export-guide/" />
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://dookan.ca/fr/canadian-export-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dookan.ca/canadian-export-guide/" />
+  </url>
+  <url>
+    <loc>https://dookan.ca/fr/canadian-export-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dookan.ca/canadian-export-guide/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://dookan.ca/canadian-export-guide/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dookan.ca/fr/canadian-export-guide/" />
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://dookan.ca/fr/canadian-export-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dookan.ca/canadian-export-guide/" />
+  </url>
+  <url>
+    <loc>https://dookan.ca/canada-food-import-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dookan.ca/canada-food-import-guide/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://dookan.ca/canada-food-import-guide/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dookan.ca/fr/canada-food-import-guide/" />
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://dookan.ca/fr/canada-food-import-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dookan.ca/canada-food-import-guide/" />
+  </url>
+  <url>
+    <loc>https://dookan.ca/fr/canada-food-import-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dookan.ca/canada-food-import-guide/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://dookan.ca/canada-food-import-guide/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dookan.ca/fr/canada-food-import-guide/" />
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://dookan.ca/fr/canada-food-import-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dookan.ca/canada-food-import-guide/" />
+  </url>
+  <url>
     <loc>https://dookan.ca/food-import-canada/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://dookan.ca/food-import-canada/" />
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://dookan.ca/food-import-canada/" />
