@@ -37,7 +37,8 @@ export default function SiteHeader({locale, page}: {locale: Locale; page: PageKe
     {label:label("News & resources","Actualités et ressources"), items: [
       {label:label("Canadian export opportunities","Occasions d’exportation canadiennes"),href:routes.exporters[locale]},
       {label:label("Canadian market entry","Accès au marché canadien"),href:routes.exportToCanada[locale]},
-      {label:label("Food import requirements","Exigences d’importation alimentaire"),href:routes.food[locale]},
+      {label:label("How to export from Canada","Comment exporter du Canada"),href:routes.exportGuide[locale],keywords:"guide export readiness checklist préparation exportation"},
+      {label:label("Food import requirements","Exigences d’importation alimentaire"),href:routes.importGuide[locale],keywords:"CFIA AIRS ACIA SARI food import rules documentation"} ,
       {label:label("Compliance","Conformité"),href:home+"#compliance",keywords:"CFIA SFCR regulatory ACIA RSAC"},
       {label:label("Company updates (Facebook)","Actualités de Dookan (Facebook)"),href:"https://www.facebook.com/dookaninc",keywords:"news updates actualités nouvelles Facebook"},
     ]},
