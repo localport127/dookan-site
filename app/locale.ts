@@ -1,7 +1,9 @@
 import { french } from "./fr-dictionary";
 export type Locale = "en" | "fr";
-export type PageKey = "home" | "about" | "exporters" | "exportToCanada" | "food" | "exportGuide" | "importGuide" | "produce" | "pantry" | "beverages" | "usa" | "bangladesh" | "india" | "philippines" | "uk" | "uae" | "saudi" | "eu";
+export type PageKey = "businessAdmin" | "enquiry" | "home" | "about" | "exporters" | "exportToCanada" | "food" | "exportGuide" | "importGuide" | "produce" | "pantry" | "beverages" | "usa" | "bangladesh" | "india" | "philippines" | "uk" | "uae" | "saudi" | "eu";
 export const routes: Record<PageKey, Record<Locale, string>> = {
+  businessAdmin: {en:"/business-admin/",fr:"/fr/business-admin/"},
+  enquiry: {en: "/enquiry/", fr: "/fr/enquiry/"},
   produce: {en: "/fresh-produce-trade/", fr: "/fr/fresh-produce-trade/"},
   pantry: {en: "/spices-grains-trade/", fr: "/fr/spices-grains-trade/"},
   beverages: {en: "/non-alcoholic-beverages-trade/", fr: "/fr/non-alcoholic-beverages-trade/"},
