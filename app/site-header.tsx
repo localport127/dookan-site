@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { routes, type Locale, type PageKey } from "./locale";
+import { routes, marketLinks, type Locale, type PageKey } from "./locale";
 
 type Item = { label: string; href: string; keywords?: string };
 type Menu = { label: string; items: Item[] };
@@ -24,6 +24,7 @@ export default function SiteHeader({locale, page}: {locale: Locale; page: PageKe
       {label:label("Import to Canada","Importer au Canada"), href:routes.exportToCanada[locale], keywords:"export international supplier canada import export fournisseur"},
       {label:label("Export from Canada","Exporter du Canada"), href:routes.exporters[locale], keywords:"canadian exporters producers export canada fabricants producteurs"},
       {label:label("Food import & wholesale","Importation et vente en gros"),href:routes.food[locale],keywords:"food import grocery restaurant distribution aliments épicerie grossiste"},
+      {label:label("International trade markets","Marchés commerciaux internationaux"),href:home+"#markets",keywords:"country market export import pays marché commerce"},
       {label:label("All services","Tous les services"),href:home+"#services"},
     ]},
     {label:label("Products","Produits"), items: [
@@ -46,7 +47,7 @@ export default function SiteHeader({locale, page}: {locale: Locale; page: PageKe
   const about: Item = {label:label("About us","À propos"), href:routes.about[locale]};
   const contact: Item = {label:label("Contact","Nous joindre"),href:home+"#contact",keywords:"email téléphone phone whatsapp quote soumission"};
   const searchItems: Item[] = [
-    {label:label("Home","Accueil"),href:home},about,...menus.flatMap(menu=>menu.items),contact,
+    {label:label("Home","Accueil"),href:home},about,...menus.flatMap(menu=>menu.items),...marketLinks.map(m=>({label:label("Canada – "+m.en,"Canada – "+m.fr),href:routes[m.key][locale],keywords:"trade export import market commerce exportation importation"})),contact,
   ].filter((item,idx,all)=>all.findIndex(x=>x.href===item.href)===idx);
   const [scrolled,setScrolled] = useState(false);
   const [mobile,setMobile] = useState(false);

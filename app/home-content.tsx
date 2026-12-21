@@ -1,5 +1,5 @@
 "use client";
-import { type Locale, translate, localPath } from "./locale";
+import { type Locale, translate, localPath, routes, marketLinks } from "./locale";
 import SiteHeader from "./site-header";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -538,6 +538,13 @@ export default function Page({locale}: {locale: Locale}) {
       </section>
 
       <section style={styles.section}><h2 style={styles.h2}>{t("International trade opportunities")}</h2><div style={styles.grid}><div style={styles.card}><h3>{t("International suppliers")}</h3><p>{t("Explore Canadian market entry for your products.")}</p><a href={localPath(locale, "/export-to-canada/")} style={styles.primaryBtn}>{t("Export to Canada")}</a></div><div style={styles.card}><h3>{t("Canadian exporters")}</h3><p>{t("Discuss opportunities to reach international buyers.")}</p><a href={localPath(locale, "/canadian-exporters/")} style={styles.primaryBtn}>{t("Export from Canada")}</a></div></div></section>
+      <section id="markets" style={styles.section}>
+        <h2 style={styles.h2}>{locale==="fr"?"Marchés commerciaux internationaux":"International trade markets"}</h2>
+        <p style={styles.p}>{locale==="fr"?"Explorez les possibilités d’importation et d’exportation avec le Canada selon votre marché cible.":"Explore import and export opportunities with Canada by your target market."}</p>
+        <nav aria-label={locale==="fr"?"Marchés commerciaux":"Trade markets"} style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(170px,1fr))",gap:12}}>
+          {marketLinks.map(m=><a key={m.key} href={routes[m.key][locale]} style={{...styles.card,color:"#065f46",fontWeight:800,textDecoration:"none",display:"flex",alignItems:"center",justifyContent:"space-between",gap:8}}>{m[locale]}<span aria-hidden="true">→</span></a>)}
+        </nav>
+      </section>
       {/* Products */}
       <section id="products" style={styles.section}>
         <h2 style={styles.h2}>{t("Products")}</h2>

@@ -1,6 +1,7 @@
+import {marketContent} from "./market-content";
 import TradePage from "./trade-page";
 import styles from "./trade-page.module.css";
-import {routes,type Locale,type PageKey} from "./locale";
+import {routes,marketLinks,type Locale,type PageKey} from "./locale";
 type TradeKey = Exclude<PageKey,"home"|"about">;
 type Block = {title:string; text:string};
 type Source = {label:string; url:string};
@@ -21,6 +22,7 @@ const official = {
   },
 };
 const content: Record<TradeKey, Record<Locale, Copy>> = {
+  ...marketContent,
   produce: {
     en:{
   "heading": "Fresh fruits and vegetables: Canadian import and export opportunities",
@@ -431,6 +433,15 @@ const content: Record<TradeKey, Record<Locale, Copy>> = {
   },
 };
 const relatedPages: Record<TradeKey, TradeKey[]> = {
+  usa:["exporters", "exportToCanada", "produce"],
+  bangladesh:["exporters", "exportToCanada", "pantry"],
+  india:["exporters", "importGuide", "pantry"],
+  philippines:["exporters", "exportToCanada", "beverages"],
+  uk:["exporters", "exportToCanada", "pantry"],
+  uae:["exporters", "importGuide", "beverages"],
+  saudi:["exporters", "exportToCanada", "pantry"],
+  eu:["exporters", "exportToCanada", "importGuide"],
+
   produce:["food","importGuide","exporters","pantry","beverages"],
   pantry:["food","importGuide","exporters","produce","beverages"],
   beverages:["food","importGuide","exporters","produce","pantry"],
@@ -476,6 +487,7 @@ export default function TradeContent({page,locale}:{page:TradeKey;locale:Locale}
         {c.questions.map(q=><div key={q.title}><h3>{q.title}</h3><p>{q.text}</p></div>)}
       </section>
     </article>
+    {(page==="exporters"||page==="exportToCanada"||marketLinks.some(m=>m.key===page))&&<section className={styles.related}><h2>{fr?"Explorer les marchés commerciaux":"Explore trade markets"}</h2><nav aria-label={fr?"Marchés commerciaux":"Trade markets"}>{marketLinks.filter(m=>m.key!==page).map(m=><a key={m.key} href={routes[m.key][locale]}>{m[locale]}<span aria-hidden="true">→</span></a>)}</nav></section>}
     <section className={styles.related}><h2>{fr?"Explorez nos services et guides":"Explore our services and guides"}</h2><nav aria-label={fr?"Pages connexes":"Related pages"}>{relatedPages[page].map(key=><a key={key} href={routes[key][locale]}>{content[key][locale].heading}<span aria-hidden="true">→</span></a>)}</nav></section>
   </TradePage>;
 }
