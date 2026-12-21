@@ -1,8 +1,10 @@
+import {marketMetadata} from "./market-metadata";
 import type {Metadata} from "next";
 import {routes, type Locale, type PageKey} from "./locale";
 
 const base = "https://dookan.ca";
 const copy: Record<PageKey, Record<Locale, {title:string; description:string}>> = {
+  ...marketMetadata,
   produce: {
     en: {"title": "Fresh Fruit & Vegetable Import and Export | Dookan Inc", "description": "Discuss wholesale fresh fruit and vegetable sourcing, Canadian exports and international supplier offers with Dookan Inc in Toronto."},
     fr: {"title": "Import-export de fruits et légumes frais | Dookan Inc", "description": "Discutez de l’approvisionnement en fruits et légumes frais, des exportations canadiennes et des offres de fournisseurs avec Dookan Inc à Toronto."},
