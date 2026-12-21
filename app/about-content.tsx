@@ -1,7 +1,7 @@
 "use client";
 
 import { type Locale, translate, localPath } from "./locale";
-import LanguageSwitch from "./language-switch";
+import SiteHeader from "./site-header";
 import { useMemo } from "react";
 
 const CONTACT = {
@@ -59,44 +59,7 @@ export default function AboutPage({locale}: {locale: Locale}) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify({...schemaOrgAbout, description: t(schemaOrgAbout.description)}) }}
       />
 
-      {/* Header (same vibe) */}
-      <header style={styles.headerWrap}>
-        <div style={styles.header} className="dookan-header">
-          <a href={localPath(locale, "/")} style={{ textDecoration: "none" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-              <div style={styles.logoBox}>
-                <img
-                  src="/logo.png"
-                  alt={t("DOOKAN INC - Food Importer in Canada")}
-                  style={{
-                    width: 44,
-                    height: 44,
-                    objectFit: "contain",
-                    filter: "contrast(1.15) saturate(1.15)",
-                  }}
-                />
-              </div>
-
-              <div style={{ display: "flex", flexDirection: "column", lineHeight: 1 }}>
-                <div style={styles.brandName}>DOOKAN INC</div>
-                <div style={styles.brandTagline}>{t("From Source to Global Markets")}</div>
-              </div>
-            </div>
-          </a>
-
-          <nav style={styles.nav} aria-label={locale === "fr" ? "Navigation principale" : "Main navigation"}>
-<LanguageSwitch locale={locale} page="about"/>
-            <a href={localPath(locale, "/#services")} style={styles.navLink}>
-              <span style={styles.navIcon}>🛠️</span>{t("Services")}</a>
-            <a href={localPath(locale, "/#products")} style={styles.navLink}>
-              <span style={styles.navIcon}>📦</span>{t("Products")}</a>
-            <a href={localPath(locale, "/#compliance")} style={styles.navLink}>
-              <span style={styles.navIcon}>🛡️</span>{t("Compliance")}</a>
-            <a href={localPath(locale, "/#contact")} style={styles.navLink}>
-              <span style={styles.navIcon}>📞</span>{t("Contact")}</a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader locale={locale} page="about"/>
 
       {/* Hero (same card style) */}
       <section style={styles.section}>

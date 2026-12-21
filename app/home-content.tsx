@@ -1,6 +1,6 @@
 "use client";
 import { type Locale, translate, localPath } from "./locale";
-import LanguageSwitch from "./language-switch";
+import SiteHeader from "./site-header";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 const IconWhatsApp = ({ size = 18 }: { size?: number }) => (
@@ -352,6 +352,25 @@ export default function Page({locale}: {locale: Locale}) {
   const t = (value: string) => translate(locale, value);
   const [buyer, setBuyer] = useState<BuyerKey>("grocery");
   const [chatOpen, setChatOpen] = useState(false);
+  useEffect(() => {
+    const categories = new Set(["fresh-produce","spices-grains","seafood","beverages","processed-vegetables"]);
+    const navigateCategory = () => {
+      const id=window.location.hash.slice(1);
+      if (!categories.has(id)) return;
+      setBuyer("grocery");
+      requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({block:"start"})));
+    };
+    navigateCategory();
+    window.addEventListener("hashchange",navigateCategory);
+    // Also handle clicking the same category after switching the buyer tab.
+    const click=(event:MouseEvent)=>{
+      const link=(event.target as HTMLElement).closest("a");
+      if(link && link.pathname===window.location.pathname && categories.has(link.hash.slice(1)) && link.hash===window.location.hash) navigateCategory();
+    };
+    document.addEventListener("click",click);
+    return()=>{window.removeEventListener("hashchange",navigateCategory);document.removeEventListener("click",click);};
+  },[]);
+
   const chatRef = useRef<HTMLDivElement | null>(null);
 
   const waText = useMemo(() => {
@@ -406,73 +425,21 @@ export default function Page({locale}: {locale: Locale}) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify({...schemaOrg, description: t(schemaOrg.description)}) }}
       />
 
-      {/* Header */}
-      <div className="dookan-language-bar">
-        <span>{locale === "fr" ? "Langue" : "Language"}</span>
-        <LanguageSwitch locale={locale} page="home"/>
-      </div>
-      <header style={styles.headerWrap}>
-        <div style={styles.header} className="dookan-header">
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <div style={styles.logoBox}>
-              <img
-                src="/logo.png"
-                alt={t("DOOKAN INC - Food Importer in Canada")}
-                style={{
-                  width: 44,
-                  height: 44,
-                  objectFit: "contain",
-                  filter: "contrast(1.15) saturate(1.15)",
-                }}
-              />
-            </div>
-
-            <div style={{ display: "flex", flexDirection: "column", lineHeight: 1 }}>
-              <div style={styles.brandName}>DOOKAN INC</div>
-              <div style={styles.brandTagline}>{t("From Source to Global Markets")}</div>
-            </div>
+      <SiteHeader locale={locale} page="home"/>
+      <section className="site-home-hero">
+        <div className="site-hero-inner">
+          <h1>{t("Your Canadian partner for")} <span>{t("Import, Export & Global Trade")}</span></h1>
+          <p>{t("DOOKAN INC is a Toronto-based import and export company connecting Canadian businesses and international suppliers. Our food trade focus includes fresh produce, spices and frozen seafood.")}</p>
+          <div className="site-hero-actions">
+            <a href={localPath(locale, "/#contact")}>{t("Request a Quote")}</a>
+            <a href={localPath(locale, "/#products")}>{t("View Products")}</a>
+            <a href={localPath(locale, "/about/")}>{t("About Us")}</a>
           </div>
-
-          {/* ✅ Header Nav with Icons + Hover */}
-          <nav style={styles.nav} aria-label={locale === "fr" ? "Navigation principale" : "Main navigation"}>
-<a href={localPath(locale, "/export-to-canada/")} className="navLink" style={styles.navLink}>{t("Import to Canada")}</a>
-<a href={localPath(locale, "/canadian-exporters/")} className="navLink" style={styles.navLink}>{t("Export from Canada")}</a>
-            <a href="#services" className="navLink" style={styles.navLink}>
-              <span style={styles.navIcon}>🛠️</span>{t("Services")}</a>
-
-            <a href="#products" className="navLink" style={styles.navLink}>
-              <span style={styles.navIcon}>📦</span>{t("Products")}</a>
-
-            <a href="#compliance" className="navLink" style={styles.navLink}>
-              <span style={styles.navIcon}>🛡️</span>{t("Compliance")}</a>
-
-            <a href="#contact" className="navLink" style={styles.navLink}>
-              <span style={styles.navIcon}>📞</span>{t("Contact")}</a>
-{/* ✅ About */}
-  <a href={localPath(locale, "/about")} className="navLink" style={styles.navLink}>
-    <span style={styles.navIcon}>ℹ️</span>{" " + t("About")}</a>
-            
-          </nav>
         </div>
-      </header>
-
-
-      {/* Hero */}
+      </section>
       <section style={styles.section}>
         <div style={styles.heroCard}>
-          <div style={{ display: "grid", gap: 10 }}>
-            <h1 style={styles.h1}>{t("Your Canadian partner for")}{" "}
-              <span style={{ color: "#10b981" }}>{t("Import, Export & Global Trade")}</span>
-            </h1>
-
-            <p style={styles.p}>{t("DOOKAN INC is a Toronto-based import and export company connecting Canadian businesses and international suppliers. Our food trade focus includes fresh produce, spices and frozen seafood.")}</p>
-
-            <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 6 }}>
-  <a href="#contact" style={styles.primaryBtn}>{t("Request a Quote")}</a>
-  <a href="#products" style={styles.secondaryBtn}>{t("View Products")}</a>
-  <a href={localPath(locale, "/about")} style={styles.secondaryBtn}>{t("About Us")}</a>
-</div>
-
+          <div style={{display:"grid",gap:10}}>
             {/* Metrics */}
             <div style={styles.metricsGrid}>
               {[
@@ -604,14 +571,14 @@ export default function Page({locale}: {locale: Locale}) {
 
         <div style={styles.grid}>
           {commodityGroupsByBuyer[buyer].map((g) => (
-            <div key={g.title} style={styles.card}>
+            <div key={t(g.title)} id={buyer==="grocery"?({"Fresh Vegetables & Fruits":"fresh-produce","Spices, Dry Goods & Pantry":"spices-grains","Frozen Fish & Seafood":"seafood","Processed Vegetables":"processed-vegetables"} as Record<string,string>)[g.title]:undefined} style={styles.card}>
               <div style={{ fontWeight: 950, fontSize: 16, color: "#065f46" }}>
-                {g.title}
+                {t(g.title)}
               </div>
 
               <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
                 {g.items.map((it) => (
-                  <div key={t(it.cfia)} style={styles.innerCard}>
+                  <div key={it.cfia} id={buyer==="grocery"&&it.name==="Non-alcoholic Beverages"?"beverages":undefined} style={styles.innerCard}>
                     <div style={{ fontWeight: 950, color: "#111827" }}>{t(it.name)}</div>
                     <div style={{ color: "#6b7280", fontSize: 13, marginTop: 6, lineHeight: 1.6 }}>
                       <b>{t("Examples:")}</b> {t(it.examples)}
