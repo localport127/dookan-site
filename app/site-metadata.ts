@@ -12,15 +12,23 @@ const copy: Record<PageKey, Record<Locale, {title:string; description:string}>> 
     fr: {title:"À propos de Dookan Inc | Entreprise canadienne d’import-export",description:"Découvrez Dookan Inc, votre partenaire canadien en importation et exportation, commerce alimentaire, approvisionnement, conformité et distribution en gros."}
   },
   exporters: {
-    en: {title:"Export from Canada | Canadian Businesses | Dookan Inc",description:"Canadian producers and manufacturers can contact Dookan Inc to explore export markets, discuss their products and connect with international buyers."},
+    en: {title:"Canadian Export Company | Export Products from Canada | Dookan Inc",description:"Canadian producers and manufacturers can contact Dookan Inc to explore export markets, discuss their products and connect with international buyers."},
     fr: {title:"Exporter du Canada | Fabricants et producteurs | Dookan Inc",description:"Producteurs et fabricants canadiens, communiquez avec Dookan Inc pour explorer les marchés d’exportation, présenter vos produits et rejoindre des acheteurs internationaux."}
   },
   exportToCanada: {
     en: {title:"Export to Canada | International Food Suppliers | Dookan Inc",description:"Want to export food to Canada? Contact Dookan Inc in Toronto to discuss your products, Canadian market entry and wholesale distribution."},
     fr: {title:"Exporter vers le Canada | Fournisseurs alimentaires | Dookan Inc",description:"Vous souhaitez exporter des aliments vers le Canada? Communiquez avec Dookan Inc à Toronto pour discuter de vos produits, de l’accès au marché canadien et de la distribution en gros."}
   },
+  exportGuide: {
+    en: {title:"How to Export from Canada | Export Readiness Guide | Dookan Inc",description:"A practical export checklist for Canadian food producers and manufacturers: market selection, product specifications, pricing, documents and buyer inquiries."},
+    fr: {title:"Comment exporter du Canada | Guide de préparation | Dookan Inc",description:"Liste de vérification pour les producteurs et fabricants canadiens : marchés, fiches techniques, prix, documents et demandes d’acheteurs."}
+  },
+  importGuide: {
+    en: {title:"How to Export Food to Canada | Import Requirements Guide | Dookan Inc",description:"Prepare an international food shipment into Canada: product eligibility, CFIA requirements, supplier documentation, labelling and delivery planning."},
+    fr: {title:"Comment exporter des aliments vers le Canada | Guide d’importation | Dookan Inc",description:"Préparez une expédition alimentaire au Canada : admissibilité, exigences de l’ACIA, documents du fournisseur, étiquetage et livraison."}
+  },
   food: {
-    en: {title:"Food Importer Canada | Wholesale Food Supply | Dookan Inc",description:"Dookan Inc is a Toronto food importer. Contact us about wholesale food supply for grocery stores, restaurants and distributors in Canada."},
+    en: {title:"Food Importer & Wholesale Supplier Toronto | Dookan Inc",description:"Dookan Inc is a Toronto food importer. Contact us about wholesale food supply for grocery stores, restaurants and distributors in Canada."},
     fr: {title:"Importation alimentaire au Canada | Distribution en gros | Dookan Inc",description:"Dookan Inc est un importateur alimentaire de Toronto. Communiquez avec nous pour l’approvisionnement en gros des épiceries, restaurants et distributeurs au Canada."}
   },
 };
@@ -38,8 +46,8 @@ export function pageMetadata(page: PageKey, locale: Locale): Metadata {
     ...baseMetadata,
     title,description,
     alternates:{canonical:url,languages:{en,"en-CA":en,fr,"fr-CA":fr,"x-default":en}},
-    openGraph:{title,description,url,siteName:"DOOKAN INC",locale:locale==="fr"?"fr_CA":"en_CA",alternateLocale:[locale==="fr"?"en_CA":"fr_CA"],type:"website",images:[{url:"/logo.png",alt:"DOOKAN INC"}]},
-    twitter:{card:"summary_large_image",title,description,images:["/logo.png"]},
+    openGraph:{title,description,url,siteName:"DOOKAN INC",locale:locale==="fr"?"fr_CA":"en_CA",alternateLocale:[locale==="fr"?"en_CA":"fr_CA"],type:"website",images:[{url:"/trade-hero.webp",alt:"DOOKAN INC — International trade"}]},
+    twitter:{card:"summary_large_image",title,description,images:["/trade-hero.webp"]},
     ...(page==="home" ? {keywords: locale==="fr"?["Dookan Inc","exporter du Canada","exporter vers le Canada","importateur alimentaire Canada","commerce international","grossiste alimentaire Toronto"]:["DOOKAN INC","food importer Canada","Toronto food importer","fresh vegetable importer Canada","fish and seafood importer Canada","Bangladeshi food importer Canada","grocery wholesale supplier Toronto","restaurant food supplier Canada","export to Canada","export from Canada","Canadian import export company"]}:{}),
   };
 }
