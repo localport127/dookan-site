@@ -3,6 +3,18 @@ import {routes, type Locale, type PageKey} from "./locale";
 
 const base = "https://dookan.ca";
 const copy: Record<PageKey, Record<Locale, {title:string; description:string}>> = {
+  produce: {
+    en: {"title": "Fresh Fruit & Vegetable Import and Export | Dookan Inc", "description": "Discuss wholesale fresh fruit and vegetable sourcing, Canadian exports and international supplier offers with Dookan Inc in Toronto."},
+    fr: {"title": "Import-export de fruits et légumes frais | Dookan Inc", "description": "Discutez de l’approvisionnement en fruits et légumes frais, des exportations canadiennes et des offres de fournisseurs avec Dookan Inc à Toronto."},
+  },
+  pantry: {
+    en: {"title": "Spices, Grains & Pantry Food Import and Export | Dookan Inc", "description": "Trade inquiries for bulk spices, rice, pulses, grains and shelf-stable pantry foods: Canadian buyers, exporters and international suppliers."},
+    fr: {"title": "Import-export d’épices, céréales et produits d’épicerie | Dookan Inc", "description": "Demandes commerciales pour épices, riz, légumineuses, céréales et produits d’épicerie de longue conservation au Canada et à l’international."},
+  },
+  beverages: {
+    en: {"title": "Non-Alcoholic Beverage Import and Export | Dookan Inc Canada", "description": "Connect with Dookan Inc about non-alcoholic beverage wholesale inquiries, supplier offers and Canadian export opportunities."},
+    fr: {"title": "Import-export de boissons non alcoolisées | Dookan Inc Canada", "description": "Communiquez avec Dookan Inc pour les demandes de boissons non alcoolisées en gros, les offres de fournisseurs et les possibilités d’exportation canadiennes."},
+  },
   home: {
     en: {title:"DOOKAN INC | Canadian Import & Export | International Trade",description:"Dookan Inc connects food buyers and suppliers in Toronto and worldwide for food imports into Canada, Canadian exports and wholesale distribution."},
     fr: {title:"DOOKAN INC | Import-export au Canada | Commerce international",description:"Dookan Inc relie acheteurs et fournisseurs à Toronto et dans le monde entier pour l’importation alimentaire au Canada, l’exportation canadienne et la distribution en gros."}

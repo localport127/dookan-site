@@ -112,4 +112,52 @@
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://dookan.ca/fr/food-import-canada/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dookan.ca/food-import-canada/" />
   </url>
+  <url>
+    <loc>https://dookan.ca/fresh-produce-trade/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dookan.ca/fresh-produce-trade/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://dookan.ca/fresh-produce-trade/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dookan.ca/fr/fresh-produce-trade/" />
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://dookan.ca/fr/fresh-produce-trade/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dookan.ca/fresh-produce-trade/" />
+  </url>
+  <url>
+    <loc>https://dookan.ca/fr/fresh-produce-trade/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dookan.ca/fresh-produce-trade/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://dookan.ca/fresh-produce-trade/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dookan.ca/fr/fresh-produce-trade/" />
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://dookan.ca/fr/fresh-produce-trade/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dookan.ca/fresh-produce-trade/" />
+  </url>
+  <url>
+    <loc>https://dookan.ca/spices-grains-trade/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dookan.ca/spices-grains-trade/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://dookan.ca/spices-grains-trade/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dookan.ca/fr/spices-grains-trade/" />
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://dookan.ca/fr/spices-grains-trade/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dookan.ca/spices-grains-trade/" />
+  </url>
+  <url>
+    <loc>https://dookan.ca/fr/spices-grains-trade/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dookan.ca/spices-grains-trade/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://dookan.ca/spices-grains-trade/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dookan.ca/fr/spices-grains-trade/" />
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://dookan.ca/fr/spices-grains-trade/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dookan.ca/spices-grains-trade/" />
+  </url>
+  <url>
+    <loc>https://dookan.ca/non-alcoholic-beverages-trade/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dookan.ca/non-alcoholic-beverages-trade/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://dookan.ca/non-alcoholic-beverages-trade/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dookan.ca/fr/non-alcoholic-beverages-trade/" />
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://dookan.ca/fr/non-alcoholic-beverages-trade/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dookan.ca/non-alcoholic-beverages-trade/" />
+  </url>
+  <url>
+    <loc>https://dookan.ca/fr/non-alcoholic-beverages-trade/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dookan.ca/non-alcoholic-beverages-trade/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://dookan.ca/non-alcoholic-beverages-trade/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dookan.ca/fr/non-alcoholic-beverages-trade/" />
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://dookan.ca/fr/non-alcoholic-beverages-trade/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dookan.ca/non-alcoholic-beverages-trade/" />
+  </url>
 </urlset>

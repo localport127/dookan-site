@@ -543,6 +543,12 @@ export default function Page({locale}: {locale: Locale}) {
         <h2 style={styles.h2}>{t("Products")}</h2>
         <div style={{ color: "#6b7280", marginBottom: 14 }}>{t("Importing Food — Buyer-friendly categories (CFIA/SFCR aligned)")}</div>
 
+        <nav aria-label={locale==="fr"?"Catégories commerciales":"Trade product categories"} style={{display:"flex",flexWrap:"wrap",gap:10,marginBottom:18}}>
+          <a href={localPath(locale,"/fresh-produce-trade/")} style={styles.primaryBtn}>{locale==="fr"?"Commerce de fruits et légumes frais":"Fresh produce trade"}</a>
+          <a href={localPath(locale,"/spices-grains-trade/")} style={styles.primaryBtn}>{locale==="fr"?"Commerce d’épices et de céréales":"Spices & grains trade"}</a>
+          <a href={localPath(locale,"/non-alcoholic-beverages-trade/")} style={styles.primaryBtn}>{locale==="fr"?"Commerce de boissons non alcoolisées":"Non-alcoholic beverage trade"}</a>
+        </nav>
+
         {/* Buyer Selector */}
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 12 }}>
           {buyerSegments.map((b) => (

@@ -27,10 +27,10 @@ export default function SiteHeader({locale, page}: {locale: Locale; page: PageKe
       {label:label("All services","Tous les services"),href:home+"#services"},
     ]},
     {label:label("Products","Produits"), items: [
-      {label:label("Fresh fruits & vegetables","Fruits et légumes frais"),href:home+"#fresh-produce",keywords:"fresh produce fruit légumes leafy greens"},
-      {label:label("Spices, grains & pantry","Épices, céréales et épicerie"),href:home+"#spices-grains",keywords:"rice spices condiments dry goods grains riz céréales"},
+      {label:label("Fresh fruits & vegetables","Fruits et légumes frais"),href:routes.produce[locale],keywords:"fresh produce fruit légumes leafy greens"},
+      {label:label("Spices, grains & pantry","Épices, céréales et épicerie"),href:routes.pantry[locale],keywords:"rice spices condiments dry goods grains riz céréales"},
       {label:label("Frozen fish & seafood","Poissons et fruits de mer"),href:home+"#seafood",keywords:"fish shrimp hilsa seafood poisson crevettes"},
-      {label:label("Non-alcoholic beverages","Boissons non alcoolisées"),href:home+"#beverages",keywords:"juice drinks beverages boissons jus"},
+      {label:label("Non-alcoholic beverages","Boissons non alcoolisées"),href:routes.beverages[locale],keywords:"juice drinks beverages boissons jus"},
       {label:label("Processed vegetables","Légumes transformés"),href:home+"#processed-vegetables"},
       {label:label("All products","Tous les produits"),href:home+"#products"},
     ]},

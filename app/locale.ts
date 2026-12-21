@@ -1,7 +1,10 @@
 import { french } from "./fr-dictionary";
 export type Locale = "en" | "fr";
-export type PageKey = "home" | "about" | "exporters" | "exportToCanada" | "food" | "exportGuide" | "importGuide";
+export type PageKey = "home" | "about" | "exporters" | "exportToCanada" | "food" | "exportGuide" | "importGuide" | "produce" | "pantry" | "beverages";
 export const routes: Record<PageKey, Record<Locale, string>> = {
+  produce: {en: "/fresh-produce-trade/", fr: "/fr/fresh-produce-trade/"},
+  pantry: {en: "/spices-grains-trade/", fr: "/fr/spices-grains-trade/"},
+  beverages: {en: "/non-alcoholic-beverages-trade/", fr: "/fr/non-alcoholic-beverages-trade/"},
   home: {en: "/", fr: "/fr/"},
   about: {en: "/about/", fr: "/fr/about/"},
   exporters: {en: "/canadian-exporters/", fr: "/fr/canadian-exporters/"},

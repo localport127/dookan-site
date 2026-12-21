@@ -21,6 +21,234 @@ const official = {
   },
 };
 const content: Record<TradeKey, Record<Locale, Copy>> = {
+  produce: {
+    en:{
+  "heading": "Fresh fruits and vegetables: Canadian import and export opportunities",
+  "intro": "Dookan Inc invites growers, produce exporters and wholesale buyers to discuss fresh fruit and vegetable trade into and out of Canada. Share your seasonal availability or purchasing needs so we can assess the opportunity.",
+  "sections": [
+    {
+      "title": "For growers and exporters",
+      "text": "Present the variety, grade, origin, growing season, harvest schedule and expected weekly volume. A Canadian grower exploring export markets can also describe existing packing capacity and the destination markets of interest."
+    },
+    {
+      "title": "For Canadian produce buyers",
+      "text": "Tell us which fruits or vegetables you need, your expected cases per week, pack format and receiving location. For a recurring order, explain your preferred delivery days and acceptable seasonal alternatives."
+    },
+    {
+      "title": "Plan for freshness along the route",
+      "text": "Before agreeing to a shipment, discuss harvest-to-delivery timing, packaging, temperature needs and how parties will handle quality differences upon arrival. Check the applicable import requirements for the exact product and origin before dispatch."
+    }
+  ],
+  "checklistTitle": "Prepare your produce inquiry",
+  "checklist": [
+    "Commodity, variety, grade and country of origin",
+    "Seasonal availability and weekly volumes",
+    "Carton sizes, pallet configuration and quality specifications",
+    "Storage temperature and proposed transport",
+    "Indicative price and delivery destination"
+  ],
+  "questions": [
+    {
+      "title": "Can I offer Canadian-grown produce for export?",
+      "text": "Yes. Tell us what you grow, your season and packing capacity. Market suitability and buyer interest need to be assessed before any sale."
+    },
+    {
+      "title": "Can I request a recurring produce supply?",
+      "text": "Yes. Share your products, weekly requirements and receiving location. Availability, pricing and delivery terms are confirmed for each opportunity."
+    }
+  ],
+  "cta": "Discuss a fresh produce opportunity"
+},
+    fr:{
+  "heading": "Fruits et légumes frais : importation et exportation au Canada",
+  "intro": "Dookan Inc invite les producteurs, exportateurs et acheteurs en gros à discuter du commerce de fruits et légumes frais vers le Canada et à partir du Canada. Présentez vos disponibilités saisonnières ou vos besoins d’achat afin que nous puissions évaluer le projet.",
+  "sections": [
+    {
+      "title": "Pour les producteurs et exportateurs",
+      "text": "Précisez la variété, la catégorie, l’origine, la saison de culture, le calendrier des récoltes et le volume hebdomadaire prévu. Les producteurs canadiens qui souhaitent exporter peuvent aussi présenter leur capacité de conditionnement et les marchés visés."
+    },
+    {
+      "title": "Pour les acheteurs canadiens",
+      "text": "Indiquez les fruits ou légumes recherchés, le nombre de caisses par semaine, le format et le lieu de réception. Pour des commandes récurrentes, précisez les jours de livraison souhaités et les produits saisonniers de remplacement acceptables."
+    },
+    {
+      "title": "Préserver la fraîcheur durant le transport",
+      "text": "Avant de convenir d’une expédition, discutez du délai entre la récolte et la livraison, du conditionnement, de la température et du traitement des écarts de qualité à la réception. Vérifiez les exigences d’importation propres au produit et à son origine avant l’envoi."
+    }
+  ],
+  "checklistTitle": "Préparez votre demande de fruits et légumes",
+  "checklist": [
+    "Produit, variété, catégorie et pays d’origine",
+    "Disponibilité saisonnière et volumes hebdomadaires",
+    "Formats des caisses, palettes et critères de qualité",
+    "Température de stockage et transport envisagé",
+    "Prix indicatif et destination"
+  ],
+  "questions": [
+    {
+      "title": "Puis-je offrir des fruits et légumes cultivés au Canada pour l’exportation?",
+      "text": "Oui. Présentez vos cultures, votre saison et votre capacité de conditionnement. Il faut évaluer les marchés et l’intérêt des acheteurs avant toute vente."
+    },
+    {
+      "title": "Puis-je demander un approvisionnement régulier?",
+      "text": "Oui. Indiquez les produits, vos besoins hebdomadaires et le lieu de réception. La disponibilité, les prix et les conditions de livraison sont confirmés pour chaque projet."
+    }
+  ],
+  "cta": "Discutez d’un projet de fruits et légumes frais"
+},
+  },
+  pantry: {
+    en:{
+  "heading": "Spices, grains and pantry foods: international trade",
+  "intro": "Dookan Inc welcomes commercial inquiries for spices, grains and shelf-stable pantry products from Canadian buyers and suppliers worldwide. We also invite Canadian producers to present export-ready offers for these categories.",
+  "sections": [
+    {
+      "title": "Match the product to the buyer",
+      "text": "For rice and grains, specify variety, grade, origin and intended use. For spices, distinguish whole, ground and blended products and provide the ingredients where relevant. For packaged pantry foods, explain the target retail or foodservice format."
+    },
+    {
+      "title": "Compare bulk and retail offers",
+      "text": "Buyers can identify case sizes, expected turnover, packaging language and storage space. Suppliers should explain minimum order quantities, manufacturing lead time, shelf life and whether private-label packaging is available. Confirm all commercial terms before production."
+    },
+    {
+      "title": "Review quality and documentation",
+      "text": "Share the product specification, available quality reports, lot identification and storage recommendations. For international shipments, review the exact product’s applicable import requirements and packaging before committing to inventory."
+    }
+  ],
+  "checklistTitle": "Information for a dry goods quotation",
+  "checklist": [
+    "Product, variety, grade, ingredients and origin",
+    "Bulk bag or retail pack sizes and carton count",
+    "Minimum order and monthly supply or demand",
+    "Shelf life, storage conditions and quality documents",
+    "Target pricing, currency and delivery destination"
+  ],
+  "questions": [
+    {
+      "title": "Can I offer bulk rice, pulses or spices?",
+      "text": "Yes. Include the product specification, origin, packing and minimum order. We evaluate each offer for commercial suitability."
+    },
+    {
+      "title": "Do you list live stock and wholesale prices?",
+      "text": "No. This page is for business inquiries. Request a quotation to discuss availability, price and delivery arrangements."
+    }
+  ],
+  "cta": "Discuss a spices or grains trade inquiry"
+},
+    fr:{
+  "heading": "Épices, céréales et produits d’épicerie : commerce international",
+  "intro": "Dookan Inc accueille les demandes commerciales d’acheteurs canadiens et de fournisseurs internationaux concernant les épices, céréales et produits d’épicerie de longue conservation. Nous invitons aussi les producteurs canadiens à présenter leurs offres destinées à l’exportation.",
+  "sections": [
+    {
+      "title": "Adapter le produit aux besoins de l’acheteur",
+      "text": "Pour le riz et les céréales, précisez la variété, la catégorie, l’origine et l’utilisation prévue. Pour les épices, distinguez les produits entiers, moulus et les mélanges; fournissez les ingrédients le cas échéant. Pour les aliments emballés, précisez le format destiné au commerce de détail ou à la restauration."
+    },
+    {
+      "title": "Comparer les offres en vrac et au détail",
+      "text": "Les acheteurs peuvent indiquer les formats des caisses, la rotation prévue des stocks, la langue de l’emballage et l’espace de stockage. Les fournisseurs devraient préciser la commande minimale, le délai de fabrication, la durée de conservation et la possibilité d’un emballage sous marque privée. Confirmez les conditions avant la production."
+    },
+    {
+      "title": "Examiner la qualité et les documents",
+      "text": "Transmettez les fiches techniques, rapports de qualité disponibles, codes de lots et recommandations de stockage. Pour les expéditions internationales, vérifiez les exigences d’importation et l’emballage du produit précis avant de vous engager sur les stocks."
+    }
+  ],
+  "checklistTitle": "Renseignements pour une soumission de produits secs",
+  "checklist": [
+    "Produit, variété, catégorie, ingrédients et origine",
+    "Formats en vrac ou au détail et nombre d’unités par caisse",
+    "Commande minimale et offre ou demande mensuelle",
+    "Durée de conservation, stockage et documents de qualité",
+    "Prix visé, devise et destination"
+  ],
+  "questions": [
+    {
+      "title": "Puis-je offrir du riz, des légumineuses ou des épices en vrac?",
+      "text": "Oui. Indiquez les caractéristiques, l’origine, le conditionnement et la quantité minimale. Nous évaluons la pertinence commerciale de chaque offre."
+    },
+    {
+      "title": "Les stocks et les prix de gros sont-ils affichés en temps réel?",
+      "text": "Non. Cette page est destinée aux demandes professionnelles. Demandez une soumission pour discuter de la disponibilité, du prix et de la livraison."
+    }
+  ],
+  "cta": "Discutez d’un projet d’épices ou de céréales"
+},
+  },
+  beverages: {
+    en:{
+  "heading": "Non-alcoholic beverage import and export opportunities",
+  "intro": "Dookan Inc invites beverage manufacturers, international suppliers and Canadian wholesale buyers to discuss juices, soft drinks and other non-alcoholic beverages. Start by presenting the product and intended channel.",
+  "sections": [
+    {
+      "title": "Present a beverage offer",
+      "text": "Identify beverage type, ingredients, flavour range, package material, unit volume and case count. Share package photos, production capacity, minimum orders and whether you can supply a repeatable commercial quantity."
+    },
+    {
+      "title": "Plan Canadian market entry",
+      "text": "Explain whether the offer targets independent grocery stores, restaurants or distributors. A useful discussion includes shelf life at delivery, storage needs and packaging suitability. Before printing labels or shipping internationally, check the product-specific Canadian requirements and any applicable provincial packaging arrangements."
+    },
+    {
+      "title": "Explore exports from Canada",
+      "text": "Canadian beverage manufacturers can describe the products they wish to offer overseas, the markets they are considering, export pack formats and transport conditions. We can discuss the commercial opportunity without promising a buyer or shipment."
+    }
+  ],
+  "checklistTitle": "Prepare your beverage inquiry",
+  "checklist": [
+    "Beverage type, ingredients, package photos and origin",
+    "Unit size, units per case and pallet configuration",
+    "Minimum order, capacity and lead time",
+    "Shelf life and storage conditions",
+    "Wholesale or export prices and target distribution channel"
+  ],
+  "questions": [
+    {
+      "title": "Can a foreign beverage manufacturer contact Dookan?",
+      "text": "Yes. Send your product details and commercial offer for assessment. Product requirements and buyer interest must be reviewed before an order."
+    },
+    {
+      "title": "Can Canadian brands discuss overseas distribution?",
+      "text": "Yes. Present your production capacity, target markets and packaging options. We can explore potential supply opportunities subject to commercial agreement."
+    }
+  ],
+  "cta": "Discuss a beverage trade opportunity"
+},
+    fr:{
+  "heading": "Importation et exportation de boissons non alcoolisées",
+  "intro": "Dookan Inc invite les fabricants de boissons, fournisseurs étrangers et acheteurs canadiens en gros à discuter des jus, boissons gazeuses et autres boissons non alcoolisées. Présentez d’abord le produit et le canal de distribution visé.",
+  "sections": [
+    {
+      "title": "Présenter une offre de boissons",
+      "text": "Indiquez le type de boisson, les ingrédients, les saveurs, le matériau de l’emballage, le volume unitaire et le nombre d’unités par caisse. Transmettez des photos, la capacité de production, les quantités minimales et les possibilités d’approvisionnement régulier."
+    },
+    {
+      "title": "Préparer l’accès au marché canadien",
+      "text": "Précisez si l’offre vise les épiceries indépendantes, les restaurants ou les distributeurs. Discutez de la durée de conservation restante à la livraison, des conditions de stockage et des emballages. Avant d’imprimer les étiquettes ou d’expédier des produits, vérifiez les exigences canadiennes propres au produit ainsi que les dispositions provinciales applicables aux emballages."
+    },
+    {
+      "title": "Explorer les exportations canadiennes",
+      "text": "Les fabricants canadiens de boissons peuvent présenter leurs produits destinés à l’étranger, les marchés visés, les formats d’exportation et les conditions de transport. Nous pouvons examiner les possibilités commerciales sans garantir un acheteur ni une expédition."
+    }
+  ],
+  "checklistTitle": "Préparez votre demande de boissons",
+  "checklist": [
+    "Type de boisson, ingrédients, photos et origine",
+    "Volume unitaire, unités par caisse et palettes",
+    "Commande minimale, capacité et délai",
+    "Durée de conservation et conditions de stockage",
+    "Prix de gros ou d’exportation et canal de distribution visé"
+  ],
+  "questions": [
+    {
+      "title": "Un fabricant étranger de boissons peut-il communiquer avec Dookan?",
+      "text": "Oui. Transmettez les caractéristiques et votre offre commerciale pour évaluation. Les exigences propres au produit et l’intérêt des acheteurs doivent être examinés avant une commande."
+    },
+    {
+      "title": "Les marques canadiennes peuvent-elles discuter d’une distribution à l’étranger?",
+      "text": "Oui. Présentez votre capacité de production, vos marchés cibles et vos emballages. Nous pouvons explorer des possibilités d’approvisionnement sous réserve d’un accord commercial."
+    }
+  ],
+  "cta": "Discutez d’un projet commercial de boissons"
+},
+  },
   exporters: {
     en:{
       heading:"Export Canadian products to international markets",
@@ -203,9 +431,12 @@ const content: Record<TradeKey, Record<Locale, Copy>> = {
   },
 };
 const relatedPages: Record<TradeKey, TradeKey[]> = {
-  exporters:["exportGuide","exportToCanada","food"],
-  exportToCanada:["importGuide","food","exporters"],
-  food:["exportToCanada","importGuide","exporters"],
+  produce:["food","importGuide","exporters","pantry","beverages"],
+  pantry:["food","importGuide","exporters","produce","beverages"],
+  beverages:["food","importGuide","exporters","produce","pantry"],
+  exporters:["exportGuide","exportToCanada","food","produce","pantry","beverages"],
+  exportToCanada:["importGuide","food","exporters","produce","pantry","beverages"],
+  food:["exportToCanada","importGuide","exporters","produce","pantry","beverages"],
   exportGuide:["exporters","exportToCanada","food"],
   importGuide:["exportToCanada","food","exporters"],
 };
