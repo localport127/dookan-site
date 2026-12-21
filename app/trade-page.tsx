@@ -12,7 +12,7 @@ export default function TradePage({children,locale,page}:{children:ReactNode;loc
       <section className={styles.cta}>
         <h2>{fr?"Présentez-nous votre projet commercial":"Start your business inquiry"}</h2>
         <p>{fr?"Décrivez vos produits, les quantités et votre marché cible.":"Tell us about your products, quantities and target market."}</p>
-        <a className={styles.button} href={home+"#contact"}>{fr?"Demander une soumission":"Request a Quote"}</a>
+        <a className={styles.button} href={routes.enquiry[locale]}>{fr?"Demander une soumission":"Request a Quote"}</a>
         <a className={styles.secondary} href="mailto:riaz@dookan.ca">{fr?"Écrivez-nous par courriel":"Email Us"}</a>
       </section>
     </main>

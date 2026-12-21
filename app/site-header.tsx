@@ -25,6 +25,7 @@ export default function SiteHeader({locale, page}: {locale: Locale; page: PageKe
       {label:label("Export from Canada","Exporter du Canada"), href:routes.exporters[locale], keywords:"canadian exporters producers export canada fabricants producteurs"},
       {label:label("Food import & wholesale","Importation et vente en gros"),href:routes.food[locale],keywords:"food import grocery restaurant distribution aliments épicerie grossiste"},
       {label:label("International trade markets","Marchés commerciaux internationaux"),href:home+"#markets",keywords:"country market export import pays marché commerce"},
+      {label:label("Business enquiry","Demande commerciale"),href:routes.enquiry[locale],keywords:"verified enquiry quotation demande commerciale soumission"},
       {label:label("All services","Tous les services"),href:home+"#services"},
     ]},
     {label:label("Products","Produits"), items: [

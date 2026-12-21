@@ -13,6 +13,7 @@ export default function SiteLayout({children,locale}: {children:ReactNode;locale
           <a href={routes.exporters[locale]}>{fr ? "Exporter du Canada" : "Export from Canada"}</a>
           <a href={routes.exportGuide[locale]}>{fr ? "Guide d’exportation canadien" : "Canadian export guide"}</a>
           <a href={routes.importGuide[locale]}>{fr ? "Guide d’importation alimentaire" : "Food import guide"}</a>
+          <a href={routes.enquiry[locale]}>{fr ? "Demande commerciale" : "Business enquiry"}</a>
           <a href={routes.about[locale]}>{fr ? "À propos" : "About"}</a>
         </nav>
       </footer>

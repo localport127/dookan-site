@@ -5,6 +5,8 @@ import {routes, type Locale, type PageKey} from "./locale";
 const base = "https://dookan.ca";
 const copy: Record<PageKey, Record<Locale, {title:string; description:string}>> = {
   ...marketMetadata,
+  businessAdmin:{en:{title:"Dookan staff access",description:"Restricted staff access."},fr:{title:"Accès du personnel Dookan",description:"Accès réservé au personnel."}},
+  enquiry: {en:{title:"Business Enquiry | Dookan Inc",description:"Send a verified business enquiry to Dookan Inc."},fr:{title:"Demande commerciale | Dookan Inc",description:"Envoyez une demande commerciale vérifiée à Dookan Inc."}},
   produce: {
     en: {"title": "Fresh Fruit & Vegetable Import and Export | Dookan Inc", "description": "Discuss wholesale fresh fruit and vegetable sourcing, Canadian exports and international supplier offers with Dookan Inc in Toronto."},
     fr: {"title": "Import-export de fruits et légumes frais | Dookan Inc", "description": "Discutez de l’approvisionnement en fruits et légumes frais, des exportations canadiennes et des offres de fournisseurs avec Dookan Inc à Toronto."},

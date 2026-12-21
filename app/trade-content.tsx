@@ -2,7 +2,7 @@ import {marketContent} from "./market-content";
 import TradePage from "./trade-page";
 import styles from "./trade-page.module.css";
 import {routes,marketLinks,type Locale,type PageKey} from "./locale";
-type TradeKey = Exclude<PageKey,"home"|"about">;
+type TradeKey = Exclude<PageKey,"home"|"about"|"enquiry"|"businessAdmin">;
 type Block = {title:string; text:string};
 type Source = {label:string; url:string};
 type Copy = {

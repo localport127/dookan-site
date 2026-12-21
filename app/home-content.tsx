@@ -431,7 +431,7 @@ export default function Page({locale}: {locale: Locale}) {
           <h1>{t("Your Canadian partner for")} <span>{t("Import, Export & Global Trade")}</span></h1>
           <p>{t("DOOKAN INC is a Toronto-based import and export company connecting Canadian businesses and international suppliers. Our food trade focus includes fresh produce, spices and frozen seafood.")}</p>
           <div className="site-hero-actions">
-            <a href={localPath(locale, "/#contact")}>{t("Request a Quote")}</a>
+            <a href={routes.enquiry[locale]}>{t("Request a Quote")}</a>
             <a href={localPath(locale, "/#products")}>{t("View Products")}</a>
             <a href={localPath(locale, "/about/")}>{t("About Us")}</a>
           </div>
@@ -628,7 +628,8 @@ export default function Page({locale}: {locale: Locale}) {
         <div style={{ color: "#6b7280", marginBottom: 16, lineHeight: 1.6 }}>{t("Reach us via WhatsApp, phone, or email—whichever is easiest.")}</div>
 
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 14 }}>
-          <a href={waLink} target="_blank" rel="noreferrer" style={styles.primaryBtn}>{t("WhatsApp Us")}</a>
+          <a href={routes.enquiry[locale]} style={styles.primaryBtn}>{locale==="fr"?"Envoyer une demande vérifiée":"Send a verified enquiry"}</a>
+          <a href={waLink} target="_blank" rel="noreferrer" style={styles.secondaryBtn}>{t("WhatsApp Us")}</a>
           <a href={`tel:${CONTACT.phoneTel}`} style={styles.secondaryBtn}>{t("Call:") + " "}{CONTACT.phoneDisplay}
           </a>
           <a
