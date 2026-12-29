@@ -37,6 +37,7 @@ const schemaOrgAbout = {
     areaServed: "CA",
     availableLanguage: ["English"],
   },
+  "@id": "https://riazuddin.ca/dookan/#organization",
   sameAs: [SOCIAL.facebookPage],
 };
 
@@ -56,7 +57,7 @@ export default function AboutPage({locale}: {locale: Locale}) {
     <main style={styles.page}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify({...schemaOrgAbout, description: t(schemaOrgAbout.description)}) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context": "https://schema.org", "@graph": [{...schemaOrgAbout, description: t(schemaOrgAbout.description)}, {"@type": "Person", "@id": "https://riazuddin.ca/#person", name: "Riaz Uddin Ahamed", url: "https://riazuddin.ca/", jobTitle: locale === "fr" ? "Administrateur" : "Director", affiliation: {"@id": "https://riazuddin.ca/dookan/#organization"}}]}) }}
       />
 
       <SiteHeader locale={locale} page="about"/>
@@ -145,6 +146,14 @@ export default function AboutPage({locale}: {locale: Locale}) {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section style={styles.section} aria-labelledby="leadership-heading">
+        <div style={styles.card}>
+          <h2 id="leadership-heading" style={{...styles.cardTitle, fontSize: 22}}>{locale === "fr" ? "Direction" : "Leadership"}</h2>
+          <p style={styles.cardText}><strong>Riaz Uddin Ahamed</strong>{locale === "fr" ? " est administrateur de Dookan Inc. et possède une expérience en développement des marchés, en exploitation et en entrepreneuriat." : " is a director of Dookan Inc., with a background in market development, operations and entrepreneurship."}</p>
+          <p><a href={locale === "fr" ? "https://riazuddin.ca/fr/dookan/" : "https://riazuddin.ca/dookan/"} style={styles.secondaryBtn}>{locale === "fr" ? "Parcours de Riaz Uddin Ahamed" : "Riaz Uddin Ahamed — professional biography"} ↗</a></p>
         </div>
       </section>
 
